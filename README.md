@@ -14,7 +14,7 @@ Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/
 - A public exam center guide in [Arabic](http://localhost:3000/ar/centers) and [English](http://localhost:3000/en/centers) with three addresses and official links. No student information is required.
 - Five server-rendered answers with structured data, including the official S24 example. Always verify the source zone first. The website cannot confirm an individual appointment.
 
-The Android app is under development. The site has no production deployment or verified download. Real app screenshots, installation instructions and version links are reserved for a tested build.
+The Android app is under development. The site has no production deployment or verified download. The [schedule](public/screens/schedule-ar.png) and [import](public/screens/import-en.png) screenshots come from a clean [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52343444777) with fictional data. Installation instructions and version links are reserved for a verified release.
 
 ## Development
 

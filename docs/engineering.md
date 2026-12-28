@@ -20,6 +20,10 @@ The two center guides use [public SVU listings](https://svuonline.org/en/content
 
 Every FAQ answer is rendered in the initial HTML. [Schema.org FAQPage](https://schema.org/FAQPage) microdata annotates the same visible questions and answers. Browser tests check this with scripts disabled, alongside canonical URLs, language switches and the sitemap. The converter and theme switch are enabled after hydration.
 
+## Android screenshots
+
+[The offline UI run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52343444777) at mobile commit `5028ed7` captured both screens on an Android 15 emulator. The course, date and venue are synthetic. Each locale uses its own originals under `public/screens/`. The screenshots have a separate revision from the clock and center references. Keep the image dimensions, alt text and explanations in sync when refreshing them. Never use a personal device screenshot or a private timetable.
+
 ## Repository and release checks
 
 Use Node 26.13.0 and a locked npm install. ESLint 9 is temporarily pinned because the upstream Expo and Next plugin stack still has ESLint 9 peer constraints. Recheck compatibility on toolchain upgrades. CI also checks production advisories, creates a Next.js build and runs Chromium tests. GitHub secret protection is enabled. Review [contribution guidance](../CONTRIBUTING.md).

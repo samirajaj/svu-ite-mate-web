@@ -7,3 +7,5 @@
 
 - Added five server-rendered answers in each language with structured data and links to supporting sources.
 - Added a public guide to reading exam center codes with a reviewed snapshot shared with Android.
+
+- Added a keyboard-accessible gallery of Arabic and English Android emulator screenshots with fictional records.
