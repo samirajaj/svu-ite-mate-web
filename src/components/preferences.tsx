@@ -20,7 +20,12 @@ export function Providers({
   dir: "rtl" | "ltr";
 }) {
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider
+      attribute="class"
+      defaultTheme="system"
+      enableSystem
+      disableTransitionOnChange
+    >
       <DirectionProvider dir={dir}>
         <TooltipProvider>{children}</TooltipProvider>
       </DirectionProvider>

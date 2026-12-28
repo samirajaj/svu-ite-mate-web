@@ -38,7 +38,10 @@ for (const lang of ["ar", "en"]) {
         .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
         .analyze();
       expect(
-        scan.violations.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        scan.violations.map((v) => [
+          v.id,
+          v.nodes.map((n) => [n.target, n.failureSummary]),
+        ]),
       ).toEqual([]);
     }
     await page.getByRole("link", { name: ar ? "English" : "العربية" }).click();
