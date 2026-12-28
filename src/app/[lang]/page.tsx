@@ -17,6 +17,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Controls } from "@/components/preferences";
+import { AppPreview } from "@/components/preview";
 import { ExamClock } from "@/components/clock";
 import { language, repo, answers, type Route } from "@/lib/locale";
 
@@ -107,6 +108,8 @@ export default async function Home({ params }: Route) {
             </div>
           ))}
         </section>
+        <AppPreview lang={lang} />
+        <Separator />
         <section
           id="questions"
           itemScope
