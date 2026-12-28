@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-700.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--foreground);
+  --color-muted: var(--secondary);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--primary);
+  --color-sun: var(--sun);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --radius-lg: 0.85rem;
+}
+:root {
+  --background: #faf9f4;
+  --foreground: #112e37;
+  --card: #ffffff;
+  --primary: #075c60;
+  --primary-foreground: #ffffff;
+  --secondary: #e2efea;
+  --muted: #476169;
+  --border: #c8d6d2;
+  --input: #708683;
+  --destructive: #af3124;
+  --sun: #ffd276;
+  --ink: #103e45;
+  --paper: #fffcf4;
+}
+.dark {
+  --background: #0c1d24;
+  --foreground: #e9f5f4;
+  --card: #122a32;
+  --primary: #96ded5;
+  --primary-foreground: #09242b;
+  --secondary: #203d44;
+  --muted: #afc9ca;
+  --border: #36545c;
+  --input: #7e999a;
+  --destructive: #ffafa2;
+}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
