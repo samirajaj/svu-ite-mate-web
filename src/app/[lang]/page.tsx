@@ -27,8 +27,8 @@ export default async function Home({ params }: Route) {
       Icon: CalendarDays,
       title: ar ? "الموعد القادم" : "See what’s next",
       body: ar
-        ? "راجع تاريخ الامتحان ومكانه والوقت المتبقي، وانتبه إلى المواعيد التي تبدأ معاً."
-        : "Check the date, location and countdown. Spot events that start at the same time.",
+        ? "راجع تاريخ الامتحان ومكانه والوقت المتبقي، وتنبّه إلى أي تداخل في المواعيد."
+        : "Check the date, location and countdown. Spot overlapping events.",
     },
     {
       Icon: CheckCheck,
@@ -108,24 +108,43 @@ export default async function Home({ params }: Route) {
         </section>
         <section
           id="questions"
+          itemScope
+          itemType="https://schema.org/FAQPage"
           className="grid scroll-mt-8 gap-6 py-14 sm:py-20 md:grid-cols-[1fr_2fr]"
         >
           <h2 className="text-3xl leading-relaxed font-semibold">
             {ar ? "أسئلة شائعة" : "Common questions"}
           </h2>
-          <Accordion type="multiple" defaultValue={["1"]}>
-            {answers[lang].map(([q, a], i) => (
-              <AccordionItem key={q} value={String(i)}>
-                <AccordionTrigger className="min-h-14 text-base font-semibold">
-                  {q}
+          <Accordion
+            type="multiple"
+            defaultValue={answers[lang].map((item) => item.id)}
+          >
+            {answers[lang].map((item) => (
+              <AccordionItem
+                key={item.id}
+                value={item.id}
+                itemProp="mainEntity"
+                itemScope
+                itemType="https://schema.org/Question"
+              >
+                <AccordionTrigger
+                  itemProp="name"
+                  className="min-h-14 text-base font-semibold"
+                >
+                  {item.question}
                 </AccordionTrigger>
-                <AccordionContent className="text-base leading-8 text-muted-foreground">
-                  {a}
-                  {i === 1 && (
+                <AccordionContent
+                  itemProp="acceptedAnswer"
+                  itemScope
+                  itemType="https://schema.org/Answer"
+                  className="text-base leading-8 text-muted-foreground"
+                >
+                  <div itemProp="text">{item.answer}</div>
+                  {"source" in item && (
                     <div>
                       <Button variant="link" asChild className="min-h-11 px-0">
-                        <Link href="https://svuonline.org/ar/news/7835">
-                          {ar ? "إعلان الجامعة لفصل S24" : "SVU notice for S24"}
+                        <Link href={item.source}>
+                          {item.label}
                           <ArrowUpRight aria-hidden data-icon="inline-end" />
                         </Link>
                       </Button>

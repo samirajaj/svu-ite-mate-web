@@ -1,6 +1,6 @@
 "use client";
 import { ThemeProvider, useTheme } from "next-themes";
-import { useSyncExternalStore } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { Moon, Sun, Monitor, Languages } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -32,14 +32,9 @@ export function Providers({
     </ThemeProvider>
   );
 }
-const subscribe = () => () => {};
 export function Controls({ ar }: { ar: boolean }) {
   const { theme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
+  const mounted = useHydrated();
   const current = mounted ? theme : "system";
   const next =
     current === "dark" ? "light" : current === "light" ? "system" : "dark";
@@ -71,6 +66,7 @@ export function Controls({ ar }: { ar: boolean }) {
             className="size-12"
             variant="ghost"
             aria-label={names[next]}
+            disabled={!mounted}
             onClick={() => setTheme(next)}
           >
             <Icon aria-hidden />

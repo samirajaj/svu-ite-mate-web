@@ -30,11 +30,13 @@ export async function generateMetadata({ params }: Route): Promise<Metadata> {
         }
       : undefined,
     robots: { index: Boolean(site), follow: true },
+    twitter: { card: "summary", title, description },
     openGraph: {
       title,
       description,
       locale: ar ? "ar_SY" : "en_GB",
       type: "website",
+      alternateLocale: ar ? "en_GB" : "ar_SY",
       siteName: "SVU ITE Mate",
       url: site ? site + "/" + lang : undefined,
     },
