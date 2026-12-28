@@ -1,0 +1,15 @@
+name: Improvement or academic correction
+description: Propose a student outcome or reference correction.
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should a student be able to do or understand?
+      description: Use a fictional example. Never attach student documents.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public source, clause and applicable term for academic claims
+      description: Leave blank for general usability requests.

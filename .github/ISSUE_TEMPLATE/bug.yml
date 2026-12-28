@@ -1,0 +1,25 @@
+name: Bug report
+description: Report an issue with synthetic data only.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Never include student records, private URLs, credentials or personal screenshots. Report security issues privately.
+  - type: input
+    id: environment
+    attributes:
+      label: Version, browser, language and device
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce using fictional examples
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
