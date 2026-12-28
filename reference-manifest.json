@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "repository": "samirajaj/svu-ite-mate",
+  "revision": "3bc1e06892f4a20e4e293c33a6584d4d85fa7272",
+  "timeContract": "1.0.0",
+  "centers": {
+    "checkedOn": "2026-12-28",
+    "scope": "Public directory examples only, no term-specific assignments",
+    "keys": ["fite_tc / Damascus", "Hamak_tc / Damascus", "Qatar_tc / Doha"]
+  },
+  "files": [
+    {
+      "source": "src/shared/time.ts",
+      "copy": "src/shared/time.ts",
+      "sha256": "aee83de54bb1108a85e41b38a792d5412fc2fa4735257fa159abe88f02dad987"
+    },
+    {
+      "source": "tests/time.test.ts",
+      "copy": "tests/time.test.ts",
+      "sha256": "cac3039da76111085a2153d37036c968419794691e9622fe1038e51882ef44ac"
+    },
+    {
+      "source": "src/data/centers.ts",
+      "copy": "src/shared/centers.ts",
+      "sha256": "3fa3ddc30d8541e1351adb49eb57b21d8389f08648bad49dd2ccc98bf6c888b9"
+    }
+  ]
+}

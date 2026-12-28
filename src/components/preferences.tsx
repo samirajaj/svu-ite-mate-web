@@ -32,7 +32,13 @@ export function Providers({
     </ThemeProvider>
   );
 }
-export function Controls({ ar }: { ar: boolean }) {
+export function Controls({
+  ar,
+  path = "",
+}: {
+  ar: boolean;
+  path?: "" | "/centers";
+}) {
   const { theme, setTheme } = useTheme();
   const mounted = useHydrated();
   const current = mounted ? theme : "system";
@@ -49,7 +55,7 @@ export function Controls({ ar }: { ar: boolean }) {
         <TooltipTrigger asChild>
           <Button asChild size="icon" className="size-12" variant="ghost">
             <Link
-              href={ar ? "/en" : "/ar"}
+              href={(ar ? "/en" : "/ar") + path}
               aria-label={language}
               lang={ar ? "en" : "ar"}
             >

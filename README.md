@@ -11,7 +11,8 @@ Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/
 
 - Pre-rendered Arabic RTL and English LTR pages with local IBM Plex fonts, keyboard navigation and system, light and dark themes.
 - A browser-only converter from confirmed Syrian exam time to the visitor's device zone. The input stays in component memory. No student dashboard, authentication, storage of dates or analytics.
-- A bilingual guide linking to the official S24 example. Always verify the source zone first. The website cannot confirm an individual appointment.
+- A public exam center guide in [Arabic](http://localhost:3000/ar/centers) and [English](http://localhost:3000/en/centers) with three addresses and official links. No student information is required.
+- Five server-rendered answers with structured data, including the official S24 example. Always verify the source zone first. The website cannot confirm an individual appointment.
 
 The Android app is under development. The site has no production deployment or verified download. Real app screenshots, installation instructions and version links are reserved for a tested build.
 
@@ -39,7 +40,7 @@ In PowerShell set `$env:SITE_URL = "https://preview.example.org"` before `npm ru
 
 ## Architecture
 
-Next.js App Router renders locale pages and metadata at build time. shadcn/ui primitives use Radix and Tailwind utilities with one [global stylesheet](src/app/global.css). The [time contract](src/shared/time.ts) and its [fixtures](tests/time.test.ts) are synchronized with the mobile repository. See [implementation and release notes](docs/engineering.md).
+Next.js App Router renders locale pages and metadata at build time. shadcn/ui primitives use Radix and Tailwind utilities with one [global stylesheet](src/app/global.css). The [reference manifest](reference-manifest.json) pins the shared time resolver, fixtures and center snapshot to a reviewed commit in the mobile repository. See [implementation and release notes](docs/engineering.md).
 
 [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 

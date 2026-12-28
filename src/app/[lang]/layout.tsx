@@ -1,6 +1,7 @@
 import "../global.css";
 import type { Metadata } from "next";
-import { language, locales, site, type Route } from "@/lib/locale";
+import { language, locales, type Route } from "@/lib/locale";
+import { pageMetadata } from "@/lib/metadata";
 import { Providers } from "@/components/preferences";
 
 export const dynamicParams = false;
@@ -16,31 +17,7 @@ export async function generateMetadata({ params }: Route): Promise<Metadata> {
   const description = ar
     ? "نظّم المقررات والامتحانات والوظائف دون اتصال على Android، وحوّل موعد الامتحان من توقيت سورية إلى توقيتك المحلي. مشروع طلابي مستقل."
     : "Organize courses, exams and assignments offline on Android. Convert a Syrian exam time to your local time. An independent project for SVU ITE students.";
-  return {
-    title,
-    description,
-    alternates: site
-      ? {
-          canonical: site + "/" + lang,
-          languages: {
-            ar: site + "/ar",
-            en: site + "/en",
-            "x-default": site + "/ar",
-          },
-        }
-      : undefined,
-    robots: { index: Boolean(site), follow: true },
-    twitter: { card: "summary", title, description },
-    openGraph: {
-      title,
-      description,
-      locale: ar ? "ar_SY" : "en_GB",
-      type: "website",
-      alternateLocale: ar ? "en_GB" : "ar_SY",
-      siteName: "SVU ITE Mate",
-      url: site ? site + "/" + lang : undefined,
-    },
-  };
+  return pageMetadata(lang, title, description);
 }
 export default async function Layout({
   params,

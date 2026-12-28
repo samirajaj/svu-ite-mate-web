@@ -1,4 +1,7 @@
 import { site, locales } from "@/lib/locale";
 export default function sitemap() {
-  return site ? locales.map((lang) => ({ url: site + "/" + lang })) : [];
+  if (!site) return [];
+  return locales.flatMap((lang) =>
+    ["", "/centers"].map((path) => ({ url: site + "/" + lang + path })),
+  );
 }

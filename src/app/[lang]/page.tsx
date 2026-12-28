@@ -3,6 +3,7 @@ import {
   ArrowUpRight,
   BookOpen,
   CalendarDays,
+  MapPin,
   CheckCheck,
   WifiOff,
 } from "lucide-react";
@@ -112,9 +113,21 @@ export default async function Home({ params }: Route) {
           itemType="https://schema.org/FAQPage"
           className="grid scroll-mt-8 gap-6 py-14 sm:py-20 md:grid-cols-[1fr_2fr]"
         >
-          <h2 className="text-3xl leading-relaxed font-semibold">
-            {ar ? "أسئلة شائعة" : "Common questions"}
-          </h2>
+          <div>
+            <h2 className="text-3xl leading-relaxed font-semibold">
+              {ar ? "أسئلة شائعة" : "Common questions"}
+            </h2>
+            <Button
+              variant="link"
+              asChild
+              className="mt-3 min-h-12 px-0 text-base"
+            >
+              <Link href={"/" + lang + "/centers"}>
+                <MapPin data-icon="inline-start" aria-hidden />
+                {ar ? "دليل مراكز الامتحان" : "Exam center guide"}
+              </Link>
+            </Button>
+          </div>
           <Accordion
             type="multiple"
             defaultValue={answers[lang].map((item) => item.id)}
