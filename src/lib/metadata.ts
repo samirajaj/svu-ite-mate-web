@@ -32,8 +32,8 @@ export function pageMetadata(
             ? "دليل مراكز امتحانات الجامعة الافتراضية السورية مع صورة مبنى وزارة التعليم العالي"
             : "SVU exam center guide with the Ministry of Higher Education building"
           : ar
-            ? "تطبيق SVU ITE Mate لتنظيم الجدول الدراسي مع صورة مدخل الجامعة الافتراضية السورية"
-            : "SVU ITE Mate schedule planner and the Syrian Virtual University entrance",
+            ? "جدول الطالب في تطبيق SVU ITE Mate أمام مبنى الجامعة الافتراضية السورية"
+            : "SVU ITE Mate on Android showing the upcoming exam against the university entrance",
       }
     : undefined;
   return {

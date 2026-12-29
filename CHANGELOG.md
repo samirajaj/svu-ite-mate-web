@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Lead with the Android schedule, event editor and import workflow. Keep grade and center tools one tap away and collapse secondary questions after hydration.
+- Enforce shadcn/ui controls outside registry components with ESLint.
+
 - Replace the time converter with a bilingual ITE exam target calculator. Handle coursework minimums, custom weights and decimal marks locally.
 - Keep mobile quick links at the selected destination after closing the menu.
 - Added a bilingual public introduction.

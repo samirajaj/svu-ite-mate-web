@@ -5,6 +5,8 @@
 
 Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/svu-ite-mate), an independent academic companion for Syrian Virtual University ITE students. No university affiliation or endorsement.
 
+[Open in Arabic](https://svu-ite-mate.vercel.app/ar) · [Open in English](https://svu-ite-mate.vercel.app/en)
+
 ![Arabic home page](docs/arabic-home.png)
 
 [English homepage](docs/english-home.png) · [Share images](public/share) · [Brand assets](public/brand)
@@ -13,10 +15,10 @@ Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/
 
 - Pre-rendered Arabic RTL and English LTR pages with [local fonts and university artwork](docs/visual-identity.md), keyboard navigation and a light default theme. Visitors can select dark mode or follow their device.
 - A local [exam target calculator](docs/assessment.md) with editable weights, Arabic and Latin digits and separate minimum marks. The website never saves or sends entered marks.
-- A public exam center guide in [Arabic](http://localhost:3000/ar/centers) and [English](http://localhost:3000/en/centers) with three addresses and official links. No student information is required.
+- A public exam center guide in [Arabic](https://svu-ite-mate.vercel.app/ar/centers) and [English](https://svu-ite-mate.vercel.app/en/centers) with three addresses and official links. No student information is required.
 - Server-rendered student answers, reciprocal language links and localized social images.
 
-The Android app is under development. The site has no production deployment or verified download. The [schedule](public/screens/schedule-ar.png) and [import](public/screens/import-en.png) screenshots come from a clean [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52469536473) with fictional data. Installation instructions and version links are reserved for a verified release.
+Explore the Android [schedule](public/screens/schedule-ar.png), [event editor](public/screens/event-en.png) and [import](public/screens/import-en.png) screens. The [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52475174968) uses fictional data. Download links require a verified Android release.
 
 ## Development
 
@@ -27,7 +29,7 @@ npm ci
 npm run dev
 ```
 
-Open [Arabic](http://localhost:3000/ar) or [English](http://localhost:3000/en). The root redirects to Arabic. Set `SITE_URL` to the approved HTTPS origin **before** building a public deployment. Without it the site requests no indexing and omits public canonical URLs. Do not use the CI example origin in production.
+Open [Arabic](https://svu-ite-mate.vercel.app/ar) or [English](https://svu-ite-mate.vercel.app/en). The root redirects to Arabic. Set `SITE_URL` to the approved HTTPS origin **before** building a public deployment. Without it the site requests no indexing and omits public canonical URLs. Do not use the CI example origin in production.
 
 ## Verification
 
