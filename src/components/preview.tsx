@@ -106,7 +106,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
               <TabsTrigger
                 key={key}
                 value={key}
-                className="min-h-12 gap-2 text-base text-foreground dark:text-foreground dark:data-active:bg-background"
+                className="min-h-12 gap-2 text-base text-foreground data-active:border-2 data-active:border-primary data-active:font-semibold data-active:text-primary dark:text-foreground dark:data-active:border-primary dark:data-active:bg-background dark:data-active:text-primary"
               >
                 <Icon data-icon="inline-start" aria-hidden />
                 {title}

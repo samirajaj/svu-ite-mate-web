@@ -18,6 +18,8 @@ for (const lang of ["ar", "en"]) {
           await page.keyboard.press(ar ? "ArrowLeft" : "ArrowRight");
         const tab = tabs.nth(key === "import" ? 1 : 0);
         await expect(tab).toHaveAttribute("aria-selected", "true");
+        await expect(tab).toHaveCSS("border-top-width", "2px");
+        await expect(tab).toHaveCSS("font-weight", "600");
         const image = region.getByRole("tabpanel").getByRole("img");
         await expect(image).toBeVisible();
         await expect(image).toHaveAttribute(
