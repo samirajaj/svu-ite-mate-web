@@ -36,12 +36,14 @@ for (const lang of ["ar", "en"]) {
       /Source Sans 3.*Noto Sans Arabic/,
     );
     const hero = page.locator("main > section").first();
-    await expect(hero.locator("img")).toHaveAttribute(
+    await expect(hero.locator('img[alt=""]')).toHaveAttribute(
       "src",
       "/images/campus.webp",
     );
     for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
+      const phone = hero.locator('[itemprop="screenshot"]');
+      await expect(phone).toBeInViewport({ ratio: width < 768 ? 0.55 : 1 });
       const signature = page.locator("header img");
       const logo = await signature.boundingBox();
       expect(logo?.width).toBeLessThanOrEqual(32);
@@ -78,3 +80,29 @@ for (const lang of ["ar", "en"]) {
     }
   });
 }
+
+test("students can skip navigation, reach the calculator and expand answers on a narrow phone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const lang of ["en", "ar"]) {
+    await page.goto("/" + lang);
+    await expect(page.locator("#coursework")).toBeEnabled();
+    await expect(page.locator('[itemprop="screenshot"]')).toBeInViewport({
+      ratio: 0.25,
+    });
+    await page.keyboard.press("Tab");
+    await expect(page.locator('a[href="#main"]')).toBeFocused();
+    await page.keyboard.press("Enter");
+    await page.locator('main a[href="#calculator"]').click();
+    await expect(page.locator("#coursework")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#split")).toBeInViewport({ ratio: 1 });
+    const questions = page.locator("#questions");
+    await expect(questions.getByRole("region")).toHaveCount(1);
+    const grades = questions.getByRole("button").nth(2);
+    await grades.focus();
+    await page.keyboard.press("Enter");
+    await expect(questions.getByText(/51\.43/)).toBeVisible();
+  }
+});

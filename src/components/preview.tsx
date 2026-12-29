@@ -1,17 +1,22 @@
 import Image from "next/image";
+import Link from "next/link";
+import {
+  Calculator,
+  CalendarDays,
+  CalendarPlus,
+  Import,
+  MapPin,
+  Smartphone,
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { Locale } from "@/lib/locale";
 import scheduleAr from "../../public/screens/schedule-ar.png";
 import scheduleEn from "../../public/screens/schedule-en.png";
 import importAr from "../../public/screens/import-ar.png";
 import importEn from "../../public/screens/import-en.png";
-import {
-  CalendarDays,
-  ListChecks,
-  CalendarCheck,
-  WifiOff,
-  BookOpen,
-} from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { Locale } from "@/lib/locale";
+import eventAr from "../../public/screens/event-ar.png";
+import eventEn from "../../public/screens/event-en.png";
 
 export function AppPreview({ lang }: { lang: Locale }) {
   const ar = lang === "ar";
@@ -22,17 +27,35 @@ export function AppPreview({ lang }: { lang: Locale }) {
       Icon: CalendarDays,
       title: ar ? "جدولي" : "Schedule",
       alt: ar
-        ? "جدول المقررات مع وقت الامتحان القادم ومكانه والعدّ التنازلي"
-        : "Course schedule showing the next exam, venue and remaining time",
+        ? "جدول المقررات وبطاقة الامتحان القادم ومكانه والعدّ التنازلي"
+        : "Course schedule with the next exam, venue and countdown",
+      caption: ar
+        ? "اعرف كم بقي لامتحانك وأين ستقدّمه."
+        : "Check your next exam venue and countdown.",
+    },
+    {
+      key: "event",
+      image: ar ? eventAr : eventEn,
+      Icon: CalendarPlus,
+      title: ar ? "المواعيد" : "Events",
+      alt: ar
+        ? "إضافة موعد محاضرة أو وظيفة أو امتحان لمقرر"
+        : "Course editor for lectures, assignments and exams",
+      caption: ar
+        ? "أضف محاضرة أو موعد تسليم أو امتحاناً لمقررك."
+        : "Add a lecture, deadline or exam to a course.",
     },
     {
       key: "import",
       image: ar ? importAr : importEn,
-      Icon: ListChecks,
+      Icon: Import,
       title: ar ? "الاستيراد" : "Import",
       alt: ar
-        ? "شاشة استيراد جدول المقررات وخيار تضمين بيانات المدرّسين"
-        : "Class import screen with the optional instructor details setting",
+        ? "استيراد جدول من بوابة الجامعة مع خيار حفظ بيانات المدرّسين"
+        : "Timetable import with an option to save instructor details",
+      caption: ar
+        ? "انسخ جدولك من بوابة الجامعة وراجع الشُّعب قبل الحفظ."
+        : "Paste your timetable and check your sections before saving.",
     },
   ];
   return (
@@ -40,93 +63,117 @@ export function AppPreview({ lang }: { lang: Locale }) {
       itemScope
       itemType="https://schema.org/MobileApplication"
       aria-labelledby="preview-heading"
-      id="preview"
-      className="py-14 sm:py-20"
+      className="relative isolate overflow-hidden bg-background"
     >
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-[25rem] md:inset-y-0 md:start-auto md:h-full md:w-[55%]">
+        <Image
+          src="/images/campus.webp"
+          alt=""
+          fill
+          preload
+          unoptimized
+          className="object-cover object-[22%_center] dark:brightness-60"
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-background via-background/20 via-45% to-background/5 md:bg-linear-to-r md:from-5% md:via-background/25 md:via-55% rtl:md:bg-linear-to-l" />
+      </div>
       <Tabs
         defaultValue="schedule"
         dir={ar ? "rtl" : "ltr"}
-        className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12"
+        className="relative mx-auto max-w-7xl justify-center gap-0 px-5 pt-6 pb-7 sm:px-10 md:min-h-[34.5rem] md:py-8 xl:min-h-[38rem] lg:py-10"
       >
-        <div>
+        <div className="min-w-0 md:w-1/2">
           <div
             dir="ltr"
-            className="flex w-fit items-center gap-3 text-sm font-semibold text-gold"
+            className="flex w-fit items-center gap-2.5 text-sm font-semibold text-gold sm:text-base"
           >
             <div itemProp="name">SVU ITE Mate</div>
             <div className="h-px w-8 bg-brass" aria-hidden />
-            <div itemProp="operatingSystem">Android</div>
+            <div itemProp="operatingSystem" className="flex items-center gap-1">
+              <Smartphone aria-hidden className="size-4" />
+              Android
+            </div>
           </div>
-          <h2
+          <h1
             id="preview-heading"
-            className="mt-5 max-w-lg text-balance text-3xl leading-snug text-primary sm:text-4xl sm:leading-snug"
+            className="mt-3 text-balance text-[1.75rem] leading-snug min-[380px]:text-[2rem] rtl:max-sm:text-4xl text-primary sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl"
           >
             {ar
-              ? "من جدول الجامعة إلى هاتفك"
-              : "From the university portal to your phone"}
-          </h2>
+              ? "جدولك الجامعي معك حتى دون إنترنت"
+              : "Your SVU schedule, even offline"}
+          </h1>
           <div
             itemProp="description"
-            className="mt-6 grid max-w-lg gap-5 text-base leading-8"
+            className="mt-2 max-w-lg text-pretty leading-7 sm:text-lg sm:leading-8 lg:mt-5"
           >
-            {[
-              {
-                Icon: BookOpen,
-                text: ar
-                  ? "انسخ مقرراتك من بوابة الجامعة وراجع الشُّعب قبل حفظها."
-                  : "Copy your courses from the university portal and check each section before saving.",
-              },
-              {
-                Icon: CalendarCheck,
-                text: ar
-                  ? "اعرف كم بقي لامتحانك وانتبه إلى تداخل المواعيد."
-                  : "See how long you have until the next exam and spot overlapping dates.",
-              },
-              {
-                Icon: WifiOff,
-                text: ar
-                  ? "افتح جدولك وسجّل تسليم وظائفك دون اتصال بالإنترنت."
-                  : "Open your schedule and mark assignments as submitted, even offline.",
-              },
-            ].map(({ Icon, text }) => (
-              <div key={text} className="flex items-start gap-4">
-                <Icon
-                  className="mt-1.5 size-5 shrink-0 text-primary"
-                  aria-hidden
-                />
-                <div>{text}</div>
-              </div>
-            ))}
+            {ar
+              ? "نظّم محاضراتك ووظائفك وامتحاناتك دون تسجيل دخول. لطلاب الهندسة المعلوماتية في الجامعة الافتراضية السورية."
+              : "Track classes, deadlines and exams without signing in. Built for ITE students at the Syrian Virtual University."}
+          </div>
+          <div
+            data-share-exclude
+            className="mt-4 grid grid-cols-2 gap-2 min-[430px]:flex lg:mt-7 lg:gap-3"
+          >
+            <Button
+              asChild
+              className="min-h-12 gap-1 px-2 text-sm font-semibold sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
+            >
+              <Link href="#calculator">
+                <Calculator aria-hidden data-icon="inline-start" />
+                {ar ? "حاسبة النجاح" : "Grade calculator"}
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="min-h-12 gap-1 border-brass bg-background px-2 text-sm text-primary sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
+            >
+              <Link href={"/" + lang + "/centers"}>
+                <MapPin data-icon="inline-start" aria-hidden />
+                {ar ? "مراكز الامتحان" : "Exam centers"}
+              </Link>
+            </Button>
           </div>
           <TabsList
-            aria-label={ar ? "لقطات التطبيق" : "App screenshots"}
-            className="mt-7 w-full max-w-sm border border-input/60 group-data-horizontal/tabs:h-auto"
+            variant="line"
+            data-share-exclude
+            id="preview"
+            aria-label={ar ? "شاشات التطبيق" : "App screens"}
+            className="mt-3 w-full max-w-sm scroll-mt-20 border-b p-0 group-data-horizontal/tabs:h-auto lg:mt-9"
           >
             {screens.map(({ key, title, Icon }) => (
               <TabsTrigger
                 key={key}
                 value={key}
-                className="min-h-12 gap-2 text-base text-foreground data-active:border-2 data-active:border-primary data-active:font-semibold data-active:text-primary dark:text-foreground dark:data-active:border-primary dark:data-active:bg-background dark:data-active:text-primary"
+                className="min-h-12 gap-1 px-1 text-muted-foreground after:bg-primary group-data-horizontal/tabs:after:-bottom-px data-active:font-semibold data-active:text-primary sm:gap-2 sm:text-base dark:data-active:text-primary"
               >
-                <Icon data-icon="inline-start" aria-hidden />
+                <Icon aria-hidden />
                 {title}
               </TabsTrigger>
             ))}
           </TabsList>
         </div>
-        {screens.map(({ key, alt, image }) => (
+        {screens.map(({ key, image, alt, caption }) => (
           <TabsContent
             value={key}
             key={key}
-            className="mx-auto w-full max-w-64 rounded-[2rem] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+            className="flex-none rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 md:w-1/2"
           >
-            <Image
-              itemProp="screenshot"
-              src={image}
-              sizes="(max-width: 300px) 85vw, 256px"
-              alt={alt}
-              className="h-auto w-full rounded-[2rem] border-[5px] border-ink shadow-xl"
-            />
+            <div
+              data-share-exclude
+              className="mt-2 min-h-12 max-w-sm text-pretty text-sm leading-6 text-muted-foreground sm:text-base"
+            >
+              {caption}
+            </div>
+            <div className="mx-auto mt-1 w-[12rem] md:absolute md:end-1/4 md:top-1/2 md:mt-0 md:w-[13.25rem] md:translate-x-1/2 md:-translate-y-1/2 lg:w-[14.5rem] rtl:md:-translate-x-1/2">
+              <Image
+                itemProp="screenshot"
+                src={image}
+                alt={alt}
+                sizes="(min-width: 1024px) 232px, 212px"
+                loading="eager"
+                className="h-auto w-full rounded-[2rem] border-[5px] border-ink shadow-2xl ring-1 ring-brass"
+              />
+            </div>
           </TabsContent>
         ))}
       </Tabs>

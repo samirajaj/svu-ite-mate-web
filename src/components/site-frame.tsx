@@ -86,7 +86,14 @@ export function SiteFrame({
   ];
   return (
     <>
-      <header id="top" className="border-b-2 border-brass bg-card">
+      <div id="top" />
+      <Button
+        asChild
+        className="absolute start-4 top-2 z-50 -translate-y-20 focus-visible:translate-y-0"
+      >
+        <Link href="#main">{ar ? "تخطَّ إلى المحتوى" : "Skip to content"}</Link>
+      </Button>
+      <header className="sticky top-0 z-40 border-b-2 border-brass bg-card">
         <div className="mx-auto flex min-h-16 sm:min-h-[4.5rem] max-w-7xl items-center justify-between gap-2 px-4 sm:px-10">
           <Link
             dir="ltr"
@@ -232,27 +239,17 @@ export function SiteFrame({
   );
 }
 
-export function CampusBanner({
-  children,
-  centers = false,
-}: {
-  children: React.ReactNode;
-  centers?: boolean;
-}) {
+export function CentersBanner({ children }: { children: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-background text-foreground border-b">
       <div className="absolute inset-x-0 top-0 -z-10 h-72 sm:h-80 md:inset-auto md:inset-y-0 md:left-0 md:h-full md:w-[65%]">
         <Image
-          src={centers ? "/images/ministry.webp" : "/images/campus.webp"}
+          src="/images/ministry.webp"
           alt=""
           fill
           preload
           unoptimized
-          className={
-            centers
-              ? "object-cover object-[30%_center]"
-              : "object-cover object-[15%_65%]"
-          }
+          className="object-cover object-[30%_center]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-background from-10% via-background/10 via-44% to-transparent md:bg-linear-to-l md:from-19% md:via-background/75 md:via-29% md:to-56%" />
       </div>
