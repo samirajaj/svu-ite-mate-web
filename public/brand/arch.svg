@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 168" width="1056" height="672">
+  <defs>
+    <linearGradient id="rim" x1="0" y1=".85" x2=".65" y2=".25">
+      <stop stop-color="#005a82"/><stop offset=".38" stop-color="#f8fbfe"/><stop offset=".76" stop-color="#b2a260"/><stop offset="1" stop-color="#8e772f"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".62" cy=".35" r=".61">
+      <stop stop-color="white"/><stop offset=".13" stop-color="#00b9e8"/><stop offset=".58" stop-color="#0084b1"/><stop offset="1" stop-color="#00577a"/>
+    </radialGradient>
+    <linearGradient id="line"><stop stop-color="#56411b"/><stop offset=".45" stop-color="white"/><stop offset="1" stop-color="#8e772f"/></linearGradient>
+    <clipPath id="dome"><path d="M17 165Q18 75 132 20Q246 75 247 165Z"/></clipPath>
+  </defs>
+  <path fill="url(#rim)" d="M3 165Q4 62 132 3Q260 62 261 165H253Q252 68 132 11Q12 68 11 165Z"/>
+  <g clip-path="url(#dome)">
+    <path fill="url(#blue)" d="M17 20H247V165H17Z"/>
+    <path stroke="white" stroke-width="3.8" fill="none" d="M39 171Q32 91 178 35M179 57Q204 76 95 119M95 151Q114 180 218 81"/>
+    <path stroke="url(#line)" stroke-width="5" fill="none" d="M98 117Q143 59 174 56Q180 56 181 61M93 151Q145 132 208 65M150 168Q185 147 232 99"/>
+  </g>
+</svg>

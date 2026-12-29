@@ -1,16 +1,23 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource/ibm-plex-sans/latin-400.css";
-@import "@fontsource/ibm-plex-sans/latin-600.css";
-@import "@fontsource/ibm-plex-sans/latin-700.css";
-@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
-@import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
-@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/source-sans-3/latin-400.css";
+@import "@fontsource/source-sans-3/latin-600.css";
+@import "@fontsource/source-sans-3/latin-700.css";
+@import "@fontsource/noto-sans-arabic/arabic-400.css";
+@import "@fontsource/noto-sans-arabic/arabic-600.css";
+@import "@fontsource/noto-naskh-arabic/arabic-700.css";
+@import "@fontsource/cinzel/latin-600.css";
 
 @custom-variant dark (&:is(.dark *));
 @theme inline {
-  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "Source Sans 3", "Noto Sans Arabic", sans-serif;
+  --font-display: "Cinzel", "Noto Naskh Arabic", serif;
+  --font-arabic: "Noto Naskh Arabic", serif;
+  --color-gold: var(--gold);
+  --color-brass: #b2a260;
+  --color-ocean: #005a82;
+  --color-horizon: #00a7d6;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -30,38 +37,60 @@
   --color-sun: var(--sun);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
-  --radius-lg: 0.85rem;
+  --radius-lg: 0.5rem;
 }
 :root {
-  --background: #faf9f4;
-  --foreground: #112e37;
+  --background: #fbfdff;
+  --foreground: #092c42;
   --card: #ffffff;
-  --primary: #075c60;
+  --primary: #005a82;
   --primary-foreground: #ffffff;
-  --secondary: #e2efea;
-  --muted: #476169;
-  --border: #c8d6d2;
-  --input: #708683;
-  --destructive: #af3124;
-  --sun: #ffd276;
-  --ink: #103e45;
-  --paper: #fffcf4;
+  --secondary: #e7f4fa;
+  --muted: #486274;
+  --border: #c4d7e2;
+  --input: #6f8999;
+  --destructive: #a8252c;
+  --gold: #735a17;
+  --sun: #ebd086;
+  --ink: #072d47;
+  --paper: #ffffff;
 }
 .dark {
-  --background: #0c1d24;
-  --foreground: #e9f5f4;
-  --card: #122a32;
-  --primary: #96ded5;
-  --primary-foreground: #09242b;
-  --secondary: #203d44;
-  --muted: #afc9ca;
-  --border: #36545c;
-  --input: #7e999a;
-  --destructive: #ffafa2;
+  --background: #061a28;
+  --foreground: #f2f8fc;
+  --card: #0c293e;
+  --primary: #8ad9ff;
+  --primary-foreground: #052337;
+  --secondary: #133245;
+  --muted: #b2cddd;
+  --border: #446378;
+  --input: #88aabc;
+  --gold: #ebd086;
+  --destructive: #ffaea7;
 }
 @layer base {
   * {
     @apply border-border outline-ring/50;
+  }
+  h1,
+  h2 {
+    @apply font-display font-semibold;
+  }
+  :lang(ar):is(h1, h2) {
+    @apply font-arabic font-bold;
+  }
+  @media (forced-colors: none) {
+    html {
+      scrollbar-width: none;
+    }
+    html::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
