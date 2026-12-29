@@ -10,6 +10,7 @@ for (const lang of ["en", "ar"]) {
       await page.goto("/" + lang);
       await page.locator('a[href="/' + lang + '/centers"]').click();
       await expect(page).toHaveURL(new RegExp("/" + lang + "/centers$"));
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
         new RegExp("/" + lang + "/centers$"),

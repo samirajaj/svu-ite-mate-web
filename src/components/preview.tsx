@@ -1,5 +1,11 @@
 import Image from "next/image";
-import { CalendarDays, ListChecks } from "lucide-react";
+import {
+  CalendarDays,
+  ListChecks,
+  CalendarCheck,
+  WifiOff,
+  BookOpen,
+} from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { Locale } from "@/lib/locale";
 
@@ -11,8 +17,8 @@ export function AppPreview({ lang }: { lang: Locale }) {
       Icon: CalendarDays,
       title: ar ? "جدولي" : "Schedule",
       alt: ar
-        ? "شاشة جدول الطالب مع مقرر تجريبي والعدّ التنازلي للامتحان القادم"
-        : "Student schedule showing a sample course and a countdown to the next exam",
+        ? "جدول المقررات مع وقت الامتحان القادم ومكانه والعدّ التنازلي"
+        : "Course schedule showing the next exam, venue and remaining time",
     },
     {
       key: "import",
@@ -35,25 +41,48 @@ export function AppPreview({ lang }: { lang: Locale }) {
         className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12"
       >
         <div>
-          <div className="text-sm font-semibold text-primary">
-            {ar ? "من داخل التطبيق" : "Inside the Android app"}
-          </div>
+          <div className="h-1 w-12 bg-brass" aria-hidden />
           <h2
             id="preview-heading"
-            className="mt-3 max-w-md text-balance text-3xl font-bold leading-snug sm:text-4xl sm:leading-snug"
+            className="mt-5 max-w-lg text-balance text-3xl leading-snug text-primary sm:text-4xl sm:leading-snug"
           >
             {ar
               ? "من جدول الجامعة إلى هاتفك"
               : "From the university portal to your phone"}
           </h2>
-          <div className="mt-4 max-w-md text-lg leading-9 text-muted-foreground">
-            {ar
-              ? "انسخ جدولك مرة واحدة، ثم راجع كل مقرر وموعد قبل حفظه. افتح التطبيق لتعرف كم بقي لامتحانك وأين ستقدّمه، حتى في وضع الطيران."
-              : "Paste your timetable and review each course and exam before saving. Check the countdown and venue on the way to campus, even in airplane mode."}
+          <div className="mt-6 grid max-w-lg gap-5 text-base leading-8">
+            {[
+              {
+                Icon: BookOpen,
+                text: ar
+                  ? "انسخ مقرراتك من بوابة الجامعة وراجع الشُّعب قبل حفظها."
+                  : "Copy your courses from the university portal and check each section before saving.",
+              },
+              {
+                Icon: CalendarCheck,
+                text: ar
+                  ? "اعرف كم بقي لامتحانك وانتبه إلى تداخل المواعيد."
+                  : "See how long you have until the next exam and spot overlapping dates.",
+              },
+              {
+                Icon: WifiOff,
+                text: ar
+                  ? "افتح جدولك وسجّل تسليم وظائفك دون اتصال بالإنترنت."
+                  : "Open your schedule and mark assignments as submitted, even offline.",
+              },
+            ].map(({ Icon, text }) => (
+              <div key={text} className="flex items-start gap-4">
+                <Icon
+                  className="mt-1.5 size-5 shrink-0 text-primary"
+                  aria-hidden
+                />
+                <div>{text}</div>
+              </div>
+            ))}
           </div>
           <TabsList
             aria-label={ar ? "لقطات التطبيق" : "App screenshots"}
-            className="mt-6 w-full max-w-sm group-data-horizontal/tabs:h-auto"
+            className="mt-7 w-full max-w-sm border border-input/60 group-data-horizontal/tabs:h-auto"
           >
             {screens.map(({ key, title, Icon }) => (
               <TabsTrigger
@@ -66,11 +95,6 @@ export function AppPreview({ lang }: { lang: Locale }) {
               </TabsTrigger>
             ))}
           </TabsList>
-          <div className="mt-4 text-sm leading-7 text-muted-foreground">
-            {ar
-              ? "لقطات من محاكي Android 15 ببيانات تجريبية."
-              : "Captured on an Android 15 emulator with fictional data."}
-          </div>
         </div>
         {screens.map(({ key, alt }) => (
           <TabsContent

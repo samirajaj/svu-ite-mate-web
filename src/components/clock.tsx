@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { ArrowDown, Clock3, Eraser } from "lucide-react";
+import { Clock3, Eraser } from "lucide-react";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { resolveLocalTime } from "@/shared/time";
@@ -26,88 +26,91 @@ export function ExamClock({ ar }: { ar: boolean }) {
         }).format(instant)
       : null;
   return (
-    <div className="rounded-3xl border bg-card p-5 text-card-foreground shadow-sm sm:p-8">
-      <div className="flex items-center gap-3">
-        <Clock3 className="size-6 text-primary" aria-hidden />
-        <h2 className="text-xl font-semibold">
-          {ar ? "متى يبدأ امتحاني؟" : "When does my exam start?"}
-        </h2>
-      </div>
-      <div className="mt-3 text-sm leading-7 text-muted-foreground">
-        {ar
-          ? "استخدم الأداة فقط إذا نصّ إعلان فصلك على توقيت سورية."
-          : "Use this only if your term notice specifies Syrian time."}
-      </div>
-      <Field className="mt-6 min-w-0 gap-2">
-        <FieldLabel htmlFor="source">
-          {ar ? "التاريخ والوقت في دمشق" : "Date and time in Damascus"}
-        </FieldLabel>
-        <Input
-          id="source"
-          disabled={!hydrated}
-          type="datetime-local"
-          dir="ltr"
-          min="2000-01-01T00:00"
-          max="2099-12-31T23:59"
-          className="h-12 min-w-0 px-3"
-          value={time}
-          onChange={(e) => {
-            setTime(e.target.value);
-            setZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
-          }}
-        />
-      </Field>
-      <div className="flex h-12 items-center gap-2">
-        <ArrowDown aria-hidden className="size-4 text-primary" />
-        <div className="text-sm text-muted-foreground">
-          {ar ? "بحسب توقيت جهازك" : "Your device time"}
+    <section
+      id="time"
+      aria-labelledby="exam-time"
+      className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-[1fr_1.1fr] md:gap-14"
+    >
+      <div>
+        <div className="flex items-center gap-3 text-primary">
+          <Clock3 aria-hidden className="size-7 shrink-0 text-gold" />
+          <h2
+            id="exam-time"
+            className="text-balance text-3xl leading-[1.5] sm:text-4xl sm:leading-snug"
+          >
+            {ar ? "متى يبدأ امتحاني؟" : "What time is my exam?"}
+          </h2>
+        </div>
+        <div className="mt-3 max-w-md text-base leading-8 text-muted-foreground sm:text-lg">
+          {ar
+            ? "إذا كان إعلان فصلك يعتمد توقيت سورية، أدخل الموعد كما يظهر في جدول الجامعة لمعرفة الوقت في مدينتك."
+            : "If your term notice uses Syrian time, enter the date and time from your university timetable to see it in your local time zone."}
         </div>
       </div>
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex min-h-24 flex-col justify-center gap-1 rounded-xl bg-secondary px-4 py-3"
-      >
-        <div className="text-base font-semibold leading-7">
-          {!hydrated
-            ? ar
-              ? "يتطلب تحويل التوقيت تفعيل JavaScript على جهازك."
-              : "Enable JavaScript for local time conversion."
-            : !time
-              ? ar
-                ? "أدخل موعداً لرؤية توقيتك المحلي"
-                : "Enter a date to see your local time"
-              : (result ??
-                (ar ? "تحقّق من التاريخ والوقت" : "Check the date and time"))}
-        </div>
-        {result && (
-          <div dir="ltr" className="text-sm text-muted-foreground">
-            {zone}
+      <div className="min-w-0">
+        <Field className="min-w-0 gap-2">
+          <FieldLabel htmlFor="source" className="text-base">
+            {ar ? "التاريخ والوقت في دمشق" : "Date and time in Damascus"}
+          </FieldLabel>
+          <div className="flex items-center gap-2">
+            <Input
+              id="source"
+              disabled={!hydrated}
+              type="datetime-local"
+              dir="ltr"
+              min="2000-01-01T00:00"
+              max="2099-12-31T23:59"
+              className="h-12 min-w-0 flex-1 bg-card px-2 sm:px-4"
+              value={time}
+              onChange={(e) => {
+                setTime(e.target.value);
+                setZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+              }}
+            />
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  className="size-11 text-primary"
+                  aria-label={ar ? "مسح" : "Clear"}
+                  disabled={!time}
+                  onClick={() => setTime("")}
+                >
+                  <Eraser aria-hidden />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                {ar ? "مسح الموعد" : "Clear date and time"}
+              </TooltipContent>
+            </Tooltip>
           </div>
-        )}
-      </div>
-      <div className="mt-3 flex items-center justify-between gap-3">
-        <div className="text-xs leading-6 text-muted-foreground">
-          {ar ? "الحساب على جهازك فقط" : "Calculated on this device"}
+        </Field>
+        <div
+          className="mt-4 border-s-2 border-brass ps-4"
+          role="status"
+          aria-live="polite"
+        >
+          <div className="text-sm leading-6 text-muted-foreground">
+            {ar ? "بحسب توقيت جهازك" : "Your local time"}
+          </div>
+          <div className="font-semibold leading-8 text-primary">
+            {!hydrated
+              ? ar
+                ? "فعّل JavaScript في متصفحك لتحويل الموعد."
+                : "Enable JavaScript in your browser to convert the time."
+              : !time
+                ? ar
+                  ? "أدخل موعداً لعرض التوقيت المحلي"
+                  : "Enter a date to see your local time"
+                : (result ??
+                  (ar ? "تحقّق من التاريخ والوقت" : "Check the date and time"))}
+          </div>
+          {result && (
+            <div className="text-sm text-muted-foreground">{zone}</div>
+          )}
         </div>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="size-12"
-              aria-label={ar ? "مسح" : "Clear"}
-              disabled={!time}
-              onClick={() => setTime("")}
-            >
-              <Eraser aria-hidden />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {ar ? "مسح الموعد" : "Clear date and time"}
-          </TooltipContent>
-        </Tooltip>
       </div>
-    </div>
+    </section>
   );
 }

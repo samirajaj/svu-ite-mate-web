@@ -22,7 +22,7 @@ export const answers = {
       id: "import",
       question: "كيف أنقل جدولي من بوابة الجامعة إلى التطبيق؟",
       answer:
-        "انسخ الجدول بدءاً من عناوين الأعمدة، دون بيانات حسابك. اختر «استيراد جدول» على هاتفك وحدّد نوع التقرير. يدعم التطبيق حالياً My Classes وExam Time Table وAssessment. راجع المواعيد والشُّعب قبل حفظ ما تختاره.",
+        "انسخ الجدول بدءاً من عناوين الأعمدة، دون بيانات حسابك. اختر «استيراد جدول» على هاتفك وحدّد نوع التقرير. يدعم التطبيق My Classes وExam Time Table وAssessment. راجع المواعيد والشُّعب قبل حفظ ما تختاره.",
     },
     {
       id: "time",
@@ -36,15 +36,13 @@ export const answers = {
       id: "privacy",
       question: "أين تُحفظ بياناتي؟",
       answer:
-        "تبقى المقررات والمواعيد على هاتفك. لا يحفظ التطبيق النص المنسوخ أو العلامات، وبيانات المدرّسين اختيارية. قد تفقد سجلاتك عند حذف التطبيق، فالنسخ الاحتياطي غير متاح بعد.",
+        "تبقى المقررات والمواعيد على هاتفك. يُحفظ اسم المدرّس وبيانات التواصل فقط إذا اخترت ذلك. احتفظ بنسخة من جداولك الأصلية، فقد تفقد السجلات عند حذف التطبيق.",
     },
     {
-      id: "download",
-      question: "هل يمكنني تنزيل التطبيق الآن؟",
+      id: "assignments",
+      question: "كيف أتابع تسليم الوظائف؟",
       answer:
-        "التطبيق قيد التطوير لنظام Android. تتوفّر الشيفرة على GitHub، ولم ننشر نسخة تثبيت معتمدة بعد.",
-      source: repo + "/blob/main/CHANGELOG.md",
-      label: "سجل تغييرات التطبيق",
+        "أضف موعد الوظيفة إلى مقررها، ثم سجّل تسليمها من جدولك بعد رفعها على منصة الجامعة. تسجيل التسليم في التطبيق لا يرسل الملف إلى الجامعة.",
     },
   ],
   en: [
@@ -72,15 +70,13 @@ export const answers = {
       id: "privacy",
       question: "Where are my records stored?",
       answer:
-        "Courses and dates stay on your phone. The app discards pasted text and grades. Instructor details are optional. Removing the app may erase your records. Backups are not available yet.",
+        "Courses and dates stay on your phone. Instructor names and contacts are saved only if you choose. Keep your original timetables, as removing the app can erase saved records.",
     },
     {
-      id: "download",
-      question: "Can I install the app now?",
+      id: "assignments",
+      question: "How can I track my assignments?",
       answer:
-        "The Android app is in development. The source is available on GitHub. There is no verified installer yet.",
-      source: repo + "/blob/main/CHANGELOG.md",
-      label: "App changelog",
+        "Add a deadline to the course, then mark the assignment as submitted after uploading it to the university platform. Marking it in the app does not upload your work.",
     },
   ],
 } as const;

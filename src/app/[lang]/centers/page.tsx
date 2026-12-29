@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowUpRight, ArrowLeft, ArrowRight } from "lucide-react";
-import { Controls } from "@/components/preferences";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { SiteFrame, CampusBanner } from "@/components/site-frame";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -35,7 +35,7 @@ export default async function CenterGuide({ params }: Route) {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(checkedOn + "T00:00:00Z"));
-  const Back = ar ? ArrowRight : ArrowLeft;
+
   const links = ar
     ? [
         {
@@ -54,46 +54,42 @@ export default async function CenterGuide({ params }: Route) {
         },
       ];
   return (
-    <div className="mx-auto max-w-4xl px-5 sm:px-10">
-      <header className="flex min-h-20 items-center justify-between gap-2">
-        <Button asChild variant="ghost" className="min-h-12 px-1">
-          <Link href={"/" + lang}>
-            <Back data-icon="inline-start" aria-hidden />
-            SVU ITE Mate
-          </Link>
-        </Button>
-        <Controls ar={ar} path="/centers" />
-      </header>
-      <Separator />
-      <main className="py-12 sm:py-16">
-        <h1 className="max-w-2xl text-balance text-3xl font-bold leading-relaxed sm:text-5xl sm:leading-[1.4]">
-          {titles[lang]}
-        </h1>
-        <div className="mt-5 max-w-2xl text-lg leading-9 text-muted-foreground">
-          {instructions[lang]}
-        </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          {links.map((link) => (
-            <Button asChild key={link.url} className="min-h-12 px-5">
-              <Link href={link.url}>
-                {link.title}
-                <ArrowUpRight data-icon="inline-end" aria-hidden />
-              </Link>
-            </Button>
-          ))}
-        </div>
-        <section className="mt-14">
-          <h2 className="text-2xl font-semibold leading-10">
-            {ar ? "أمثلة من دليل الجامعة" : "Examples from the SVU directory"}
+    <SiteFrame lang={lang} centers>
+      <main>
+        <CampusBanner centers>
+          <h1 className="text-primary text-balance text-3xl leading-snug sm:text-4xl lg:text-5xl lg:leading-snug">
+            {titles[lang]}
+          </h1>
+          <div className="mt-4 max-w-lg text-base leading-8 sm:text-lg sm:leading-9">
+            {instructions[lang]}
+          </div>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {links.map((link) => (
+              <Button
+                asChild
+                key={link.url}
+                className="min-h-12 px-5 text-base font-semibold"
+              >
+                <Link href={link.url}>
+                  {link.title}
+                  <ArrowUpRight data-icon="inline-end" aria-hidden />
+                </Link>
+              </Button>
+            ))}
+          </div>
+        </CampusBanner>
+        <section className="mx-auto max-w-5xl px-6 py-14 sm:px-10 sm:py-20">
+          <h2 className="text-3xl leading-relaxed text-primary sm:text-4xl">
+            {ar ? "عناوين مراكز النفاذ" : "Telecenter addresses"}
           </h2>
-          <div className="mt-2 mb-6 leading-8 text-muted-foreground">
+          <div className="mt-3 mb-8 max-w-2xl leading-8 text-muted-foreground">
             {ar
-              ? "هذه عيّنة محدودة راجعناها في " +
+              ? "آخر مراجعة في " +
                 reviewed +
-                ". يحدّد جدولك الشخصي مركزك المعتمد."
-              : "Limited selection checked on " +
+                ". إذا لم تجد رمز مركزك هنا، افتح دليل الجامعة الكامل أعلاه."
+              : "Last checked on " +
                 reviewed +
-                ". Only your personal timetable confirms your assignment."}
+                ". If your code is missing, open the full university directory above."}
           </div>
           {manifest.centers.keys.map((key) => {
             const venue = findCenter(key);
@@ -101,18 +97,19 @@ export default async function CenterGuide({ params }: Route) {
             return (
               <div key={venue.code}>
                 <Separator />
-                <div className="grid gap-2 py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                  <div>
+                <div className="grid items-start gap-3 py-6 sm:grid-cols-[13rem_1fr] sm:gap-7">
+                  <div className="flex items-center gap-3">
+                    <MapPin className="size-5 shrink-0 text-gold" aria-hidden />
                     <Badge
                       variant="secondary"
                       dir="ltr"
-                      className="min-h-8 px-3 text-sm"
+                      className="min-h-8 px-3 text-base"
                     >
                       {key}
                     </Badge>
                   </div>
                   <div>
-                    <div className="leading-8">{venue[lang]}</div>
+                    <div className="text-lg leading-8">{venue[lang]}</div>
                     <Button asChild variant="link" className="min-h-11 px-0">
                       <Link href={venue.source}>
                         {ar ? "صفحة المركز" : "SVU listing"} · {venue.code}
@@ -126,12 +123,6 @@ export default async function CenterGuide({ params }: Route) {
           })}
         </section>
       </main>
-      <Separator />
-      <footer className="py-6 text-sm leading-7 text-muted-foreground">
-        {ar
-          ? "مشروع طلابي مستقل. تحقّق من أي تغيير لدى الجامعة قبل الامتحان."
-          : "Independent student project. Verify changes with SVU before the exam."}
-      </footer>
-    </div>
+    </SiteFrame>
   );
 }
