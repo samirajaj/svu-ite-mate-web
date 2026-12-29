@@ -21,9 +21,9 @@ for (const lang of ["ar", "en"]) {
       await page.keyboard.press("Escape");
       await expect(trigger).toBeFocused();
       await trigger.tap();
-      await panel.locator('a[href="#time"]').tap();
+      await panel.locator('a[href="#calculator"]').tap();
       await expect(panel).toBeHidden();
-      await expect(page.locator("#time")).toBeInViewport();
+      await expect(page.locator("#calculator")).toBeInViewport();
       await page.goto("/" + lang + "/centers");
       await trigger.tap();
       await expect(panel.getByRole("link")).toHaveCount(4);

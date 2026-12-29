@@ -25,12 +25,12 @@ export const answers = {
         "انسخ الجدول بدءاً من عناوين الأعمدة، دون بيانات حسابك. اختر «استيراد جدول» على هاتفك وحدّد نوع التقرير. يدعم التطبيق My Classes وExam Time Table وAssessment. راجع المواعيد والشُّعب قبل حفظ ما تختاره.",
     },
     {
-      id: "time",
-      question: "هل يحدد رمز الفصل سنة الامتحان؟",
+      id: "grades",
+      question: "كيف أحسب علامة الامتحان المطلوبة للنجاح؟",
       answer:
-        "لا. بدأت امتحانات فصل S24 للمجموعة التي تضم الهندسة المعلوماتية في 15 آذار 2025. استخدم التاريخ الكامل في جدولك الشخصي وتحقّق من التوقيت في إعلان فصلك.",
-      source: "https://svuonline.org/ar/news/7835",
-      label: "إعلان الجامعة لفصل S24",
+        "في مقرر يشترط 60 من 100، اطرح مساهمة الأعمال من 60 واقسم الباقي على وزن الامتحان ككسر عشري. إذا حصلت على 80 في وظيفة وزنها 30%، فأنت تحتاج إلى 51.43 من 100 في امتحان وزنه 70% قبل الجبر. يجب تحقيق الحد الأدنى لكل جزء.",
+      source: "https://svuonline.org/ar/program/ite",
+      label: "نظام تقييم مقررات ITE",
     },
     {
       id: "privacy",
@@ -59,12 +59,12 @@ export const answers = {
         "Copy the table from its column headings, leaving out account details. Choose Import a table on your phone and select My Classes, Exam Time Table or Assessment. Review the dates and sections before saving selected rows.",
     },
     {
-      id: "time",
-      question: "Does the term code tell me the exam year?",
+      id: "grades",
+      question: "How do I calculate the exam mark I need to pass?",
       answer:
-        "No. S24 exams for the group including ITE began on 15 March 2025. Use the full date in your timetable and check the time zone in your term notice.",
-      source: "https://svuonline.org/ar/news/7835",
-      label: "SVU notice for S24",
+        "For a course requiring 60 overall, subtract your weighted coursework contribution from 60 and divide by the exam weight as a decimal. An 80 on coursework worth 30% requires 51.43 out of 100 on a 70% exam before rounding. Both component minimums also apply.",
+      source: "https://svuonline.org/en/program/ite",
+      label: "ITE assessment rules",
     },
     {
       id: "privacy",

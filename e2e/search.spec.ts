@@ -8,11 +8,11 @@ test("both locales expose answers and language links without hydration", async (
     const page = await context.newPage();
     await page.goto("http://localhost:3407/" + lang);
     await expect(page.locator("h1")).toBeVisible();
-    await expect(page.locator("#source")).toBeDisabled();
+    await expect(page.locator("#coursework")).toBeDisabled();
     await expect(page.getByRole("status")).toContainText("JavaScript");
-    await expect(page.locator("main")).toContainText("S24");
+    await expect(page.locator("main")).toContainText("51.43");
     await expect(
-      page.locator('a[href="https://svuonline.org/ar/news/7835"]'),
+      page.locator('#questions a[href$="/program/ite"]'),
     ).toHaveCount(1);
     for (const alternate of ["ar", "en", "x-default"])
       await expect(

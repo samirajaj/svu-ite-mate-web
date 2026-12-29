@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUp,
-  CalendarClock,
+  Calculator,
   CircleHelp,
   History,
   Home,
@@ -11,12 +11,8 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  PopoverClose,
-} from "@/components/ui/popover";
+import { Popover, PopoverTrigger, PopoverClose } from "@/components/ui/popover";
+import { NavigationPanel } from "@/components/navigation-panel";
 import { Controls } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -78,9 +74,9 @@ export function SiteFrame({
       label: ar ? "التطبيق" : "App",
     },
     {
-      href: base + "#time",
-      icon: CalendarClock,
-      label: ar ? "توقيت الامتحان" : "Exam time",
+      href: base + "#calculator",
+      icon: Calculator,
+      label: ar ? "حاسبة النجاح" : "Grade calculator",
     },
     {
       href: base + "#questions",
@@ -143,12 +139,7 @@ export function SiteFrame({
                 </TooltipTrigger>
                 <TooltipContent>{navLabel}</TooltipContent>
               </Tooltip>
-              <PopoverContent
-                aria-label={navLabel}
-                collisionPadding={16}
-                sideOffset={8}
-                className="w-56 p-1.5 sm:hidden"
-              >
+              <NavigationPanel label={navLabel}>
                 <nav aria-label={navLabel}>
                   {links.map(({ href, label, icon: Icon }) => (
                     <PopoverClose key={href} asChild>
@@ -165,7 +156,7 @@ export function SiteFrame({
                     </PopoverClose>
                   ))}
                 </nav>
-              </PopoverContent>
+              </NavigationPanel>
             </Popover>
             <Controls ar={ar} path={centers ? "/centers" : ""} />
           </div>
