@@ -26,8 +26,10 @@ for (const lang of ["ar", "en"]) {
       await expect(result).toContainText(ar ? "٥٥" : "55");
       await select.focus();
       await page.keyboard.press("Enter");
-      await page.getByRole("listbox").waitFor();
+      const options = page.getByRole("option");
+      await expect(options.filter({ hasText: /20%/ })).toBeFocused();
       await page.keyboard.press("End");
+      await expect(options.last()).toBeFocused();
       await page.keyboard.press("Enter");
       const weight = page.locator("#weight");
       await weight.fill("31");
