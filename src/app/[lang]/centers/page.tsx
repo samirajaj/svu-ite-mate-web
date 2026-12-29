@@ -39,11 +39,11 @@ export default async function CenterGuide({ params }: Route) {
   const links = ar
     ? [
         {
-          title: "مراكز داخل سورية",
+          title: "داخل سورية",
           url: "https://svuonline.org/ar/مراكز-النفاذ/داخلية",
         },
         {
-          title: "مراكز خارج سورية",
+          title: "خارج سورية",
           url: "https://svuonline.org/ar/مراكز-النفاذ/خارجية",
         },
       ]
@@ -57,18 +57,18 @@ export default async function CenterGuide({ params }: Route) {
     <SiteFrame lang={lang} centers>
       <main>
         <CampusBanner centers>
-          <h1 className="text-primary text-balance text-3xl leading-snug sm:text-4xl lg:text-5xl lg:leading-snug">
+          <h1 className="text-primary text-balance text-3xl leading-snug sm:text-4xl md:text-3xl lg:text-4xl xl:text-5xl lg:leading-snug">
             {titles[lang]}
           </h1>
           <div className="mt-4 max-w-lg text-base leading-8 sm:text-lg sm:leading-9">
             {instructions[lang]}
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div data-share-exclude className="mt-6 flex flex-wrap gap-2">
             {links.map((link) => (
               <Button
                 asChild
                 key={link.url}
-                className="min-h-12 px-5 text-base font-semibold"
+                className="min-h-12 gap-1 px-2 text-sm font-semibold lg:gap-2 lg:px-5 lg:text-base"
               >
                 <Link href={link.url}>
                   {link.title}

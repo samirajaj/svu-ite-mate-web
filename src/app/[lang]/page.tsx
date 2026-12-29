@@ -36,8 +36,8 @@ export default async function Home({ params }: Route) {
           <h1
             className={
               ar
-                ? "text-primary text-balance text-4xl leading-[1.45] sm:text-5xl lg:text-6xl"
-                : "text-primary text-balance text-3xl leading-tight sm:text-4xl lg:text-5xl"
+                ? "text-primary text-balance text-4xl leading-[1.45] sm:text-5xl md:text-4xl lg:text-5xl xl:text-6xl"
+                : "text-primary text-balance text-3xl leading-tight sm:text-4xl md:text-3xl lg:text-4xl xl:text-5xl"
             }
           >
             {ar
@@ -49,17 +49,23 @@ export default async function Home({ params }: Route) {
               ? "نظّم محاضراتك ووظائفك وامتحاناتك على هاتفك. رفيق لطلاب الهندسة المعلوماتية يعمل دون إنترنت أو تسجيل دخول."
               : "Plan classes, deadlines and exams offline. A companion for Information Technology Engineering students at the Syrian Virtual University, with no sign-in required."}
           </div>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild className="min-h-12 px-5 text-base font-semibold">
+          <div
+            data-share-exclude
+            className="mt-7 grid grid-cols-2 gap-2 min-[480px]:flex min-[480px]:flex-wrap lg:gap-3"
+          >
+            <Button
+              asChild
+              className="min-h-12 gap-1 px-2 text-sm font-semibold lg:gap-2 lg:px-5 lg:text-base"
+            >
               <Link href="#preview">
-                {ar ? "استكشف التطبيق" : "Explore the app"}
+                {ar ? "استكشف التطبيق" : "Explore app"}
                 <ArrowDown data-icon="inline-end" aria-hidden />
               </Link>
             </Button>
             <Button
               asChild
               variant="outline"
-              className="min-h-12 border-brass bg-background px-5 text-base text-primary hover:text-foreground"
+              className="min-h-12 border-brass bg-background gap-1 px-2 text-sm text-primary lg:gap-2 lg:px-5 lg:text-base hover:text-foreground"
             >
               <Link href={"/" + lang + "/centers"}>
                 <MapPin data-icon="inline-start" aria-hidden />

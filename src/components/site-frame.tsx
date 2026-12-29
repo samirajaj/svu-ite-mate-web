@@ -80,13 +80,13 @@ export function SiteFrame({
             />
             <Separator
               orientation="vertical"
-              className="bg-brass data-vertical:h-8"
+              className="self-center bg-brass data-vertical:h-8"
             />
             <div className="font-display text-base font-semibold sm:text-xl">
               ITE Mate
             </div>
           </Link>
-          <div className="flex items-center gap-1">
+          <div data-share-exclude className="flex items-center gap-1">
             <nav
               className="hidden items-center gap-1 sm:flex"
               aria-label={ar ? "روابط سريعة" : "Quick links"}
@@ -115,7 +115,7 @@ export function SiteFrame({
               />
               <Separator
                 orientation="vertical"
-                className="mx-3 data-vertical:h-6"
+                className="mx-3 self-center data-vertical:h-6"
               />
             </nav>
             <Controls ar={ar} path={centers ? "/centers" : ""} />
@@ -214,11 +214,11 @@ export function CampusBanner({
               : "object-cover object-[15%_65%]"
           }
         />
-        <div className="absolute inset-0 bg-linear-to-t from-background from-5% via-background/10 via-45% to-transparent md:bg-linear-to-l md:from-15% md:via-background/75 md:via-30% md:to-60%" />
+        <div className="absolute inset-0 bg-linear-to-t from-background from-10% via-background/10 via-44% to-transparent md:bg-linear-to-l md:from-19% md:via-background/75 md:via-29% md:to-56%" />
       </div>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 px-6 pt-56 pb-12 sm:px-10 sm:pt-64 md:min-h-[29rem] md:items-center md:py-14 lg:min-h-[33rem]">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 px-6 pt-64 pb-10 sm:px-10 sm:pt-72 md:min-h-[29rem] md:items-center md:py-14 lg:min-h-[33rem]">
         <div className="ml-auto w-full md:w-[47%]">
-          <div className="mb-5 h-1 w-14 bg-brass" aria-hidden />
+          <div className="mb-5 hidden h-1 w-14 bg-brass md:block" aria-hidden />
           {children}
         </div>
       </div>
