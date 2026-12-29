@@ -5,6 +5,9 @@ import {
   Calculator,
   CircleHelp,
   History,
+  Globe,
+  Download,
+  UserRound,
   Home,
   MessageCircle,
   Menu,
@@ -21,24 +24,27 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { type Locale, repo } from "@/lib/locale";
+import { productionOrigin } from "@/lib/origin";
+import { type Locale, repo, maintainer, androidDownload } from "@/lib/locale";
 
 export function IconLink({
   href,
   label,
   icon: Icon,
+  variant = "ghost",
 }: {
   href: string;
   label: string;
   icon: LucideIcon;
+  variant?: "ghost" | "outline";
 }) {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
         <Button
           size="icon"
-          variant="ghost"
-          className="size-11 shrink-0 text-primary"
+          variant={variant}
+          className="size-11 shrink-0 text-primary data-[variant=outline]:size-12 data-[variant=outline]:border-brass"
           asChild
         >
           <PublicLink href={href} aria-label={label}>
@@ -213,12 +219,43 @@ export function SiteFrame({
               {ar
                 ? "رفيق طلابي مستقل. راجع بوابة الجامعة لتأكيد مواعيدك ومركز امتحانك."
                 : "An independent student companion. Confirm your exam times and venue in the university portal."}
+              <div>
+                <Button asChild variant="link" className="min-h-11 px-0">
+                  <PublicLink
+                    href={maintainer}
+                    dir="ltr"
+                    aria-label={
+                      ar ? "حساب samirajaj على GitHub" : "samirajaj on GitHub"
+                    }
+                  >
+                    <UserRound data-icon="inline-start" aria-hidden />
+                    @samirajaj · GitHub
+                  </PublicLink>
+                </Button>
+              </div>
             </div>
           </div>
           <nav
-            className="flex items-center gap-2"
-            aria-label={ar ? "الدعم" : "Support"}
+            className="flex flex-wrap items-center gap-1"
+            aria-label={
+              ar ? "روابط المشروع والدعم" : "Project links and support"
+            }
           >
+            <IconLink
+              href={productionOrigin}
+              icon={Globe}
+              label={ar ? "موقع المشروع" : "Project website"}
+            />
+            <IconLink
+              href={androidDownload}
+              icon={Download}
+              label={
+                ar
+                  ? "تنزيل أحدث إصدار لأندرويد"
+                  : "Download the latest Android APK"
+              }
+            />
+
             <IconLink
               href={repo + "/blob/main/CHANGELOG.md"}
               icon={History}

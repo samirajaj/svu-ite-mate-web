@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a direct Android download, bilingual installation instructions, project links and the maintainer profile.
+
 - Publish canonical language links, localized share images and the sitemap on the production domain. Keep preview builds out of search.
 - Lead with the Android schedule, event editor and import workflow. Keep grade and center tools one tap away and collapse secondary questions after hydration.
 - Enforce shadcn/ui controls outside registry components with ESLint.

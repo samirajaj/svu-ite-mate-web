@@ -5,7 +5,7 @@
 
 Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/svu-ite-mate), an independent academic companion for Syrian Virtual University ITE students. No university affiliation or endorsement.
 
-[Open in Arabic](https://svu-ite-mate.vercel.app/ar) · [Open in English](https://svu-ite-mate.vercel.app/en)
+[Website](https://svu-ite-mate.vercel.app) · [Latest Android APK](https://github.com/samirajaj/svu-ite-mate/releases/latest/download/SVU-ITE-Mate.apk) · [@samirajaj](https://github.com/samirajaj)
 
 ![Arabic home page](docs/arabic-home.png)
 
@@ -18,7 +18,7 @@ Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/
 - A public exam center guide in [Arabic](https://svu-ite-mate.vercel.app/ar/centers) and [English](https://svu-ite-mate.vercel.app/en/centers) with three addresses and official links. No student information is required.
 - Server-rendered student answers, reciprocal language links and localized social images.
 
-Explore the Android [schedule](public/screens/schedule-ar.png), [event editor](public/screens/event-en.png) and [import](public/screens/import-en.png) screens. The [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52475174968) uses fictional data. Download links require a verified Android release.
+Explore the Android [schedule](public/screens/schedule-ar.png), [event editor](public/screens/event-en.png) and [import](public/screens/import-en.png) screens. The [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52475174968) uses fictional data. Compare the download with the SHA-256 checksum on the [latest release](https://github.com/samirajaj/svu-ite-mate/releases/latest).
 
 ## Development
 

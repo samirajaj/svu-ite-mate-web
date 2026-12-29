@@ -21,7 +21,7 @@ test("both locales expose answers and language links without hydration", async (
     const questions = page.locator(
       '[itemtype="https://schema.org/FAQPage"] [itemprop="mainEntity"]',
     );
-    await expect(questions).toHaveCount(5);
+    await expect(questions).toHaveCount(6);
     for (const question of await questions.all()) {
       await expect(question.locator('[itemprop="name"]')).toBeVisible();
       const answer = question.locator(
