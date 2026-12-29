@@ -2,7 +2,7 @@
 import { ThemeProvider, useTheme } from "next-themes";
 import { useHydrated } from "@/lib/use-hydrated";
 import { Moon, Sun, Monitor, Languages } from "lucide-react";
-import Link from "next/link";
+import { PublicLink } from "@/components/public-link";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -59,13 +59,13 @@ export function Controls({
             className="size-11 text-primary"
             variant="ghost"
           >
-            <Link
+            <PublicLink
               href={(ar ? "/en" : "/ar") + path}
               aria-label={language}
               lang={ar ? "en" : "ar"}
             >
               <Languages className="size-5" aria-hidden />
-            </Link>
+            </PublicLink>
           </Button>
         </TooltipTrigger>
         <TooltipContent>{language}</TooltipContent>

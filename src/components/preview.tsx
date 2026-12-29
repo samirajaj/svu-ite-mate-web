@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PublicLink } from "@/components/public-link";
 import {
   Calculator,
   CalendarDays,
@@ -117,20 +117,20 @@ export function AppPreview({ lang }: { lang: Locale }) {
               asChild
               className="min-h-12 gap-1 px-2 text-sm font-semibold sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
             >
-              <Link href="#calculator">
+              <PublicLink href="#calculator">
                 <Calculator aria-hidden data-icon="inline-start" />
                 {ar ? "حاسبة النجاح" : "Grade calculator"}
-              </Link>
+              </PublicLink>
             </Button>
             <Button
               asChild
               variant="outline"
               className="min-h-12 gap-1 border-brass bg-background px-2 text-sm text-primary sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
             >
-              <Link href={"/" + lang + "/centers"}>
+              <PublicLink href={"/" + lang + "/centers"}>
                 <MapPin data-icon="inline-start" aria-hidden />
                 {ar ? "مراكز الامتحان" : "Exam centers"}
-              </Link>
+              </PublicLink>
             </Button>
           </div>
           <TabsList

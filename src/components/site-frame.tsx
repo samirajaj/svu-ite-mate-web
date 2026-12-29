@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PublicLink } from "@/components/public-link";
 import {
   ArrowUp,
   Calculator,
@@ -41,9 +41,9 @@ export function IconLink({
           className="size-11 shrink-0 text-primary"
           asChild
         >
-          <Link href={href} aria-label={label}>
+          <PublicLink href={href} aria-label={label}>
             <Icon className="size-5" aria-hidden />
-          </Link>
+          </PublicLink>
         </Button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
@@ -91,11 +91,13 @@ export function SiteFrame({
         asChild
         className="absolute start-4 top-2 z-50 -translate-y-20 focus-visible:translate-y-0"
       >
-        <Link href="#main">{ar ? "تخطَّ إلى المحتوى" : "Skip to content"}</Link>
+        <PublicLink href="#main">
+          {ar ? "تخطَّ إلى المحتوى" : "Skip to content"}
+        </PublicLink>
       </Button>
       <header className="sticky top-0 z-40 border-b-2 border-brass bg-card">
         <div className="mx-auto flex min-h-16 sm:min-h-[4.5rem] max-w-7xl items-center justify-between gap-2 px-4 sm:px-10">
-          <Link
+          <PublicLink
             dir="ltr"
             href={root}
             className="flex min-h-12 items-center gap-2.5 rounded-sm text-primary outline-offset-4"
@@ -116,7 +118,7 @@ export function SiteFrame({
             <div className="font-display text-base font-bold sm:text-lg">
               ITE Mate
             </div>
-          </Link>
+          </PublicLink>
           <div data-share-exclude className="flex items-center gap-1">
             <nav
               className="hidden items-center gap-1 sm:flex"
@@ -155,10 +157,10 @@ export function SiteFrame({
                         variant="ghost"
                         className="min-h-12 w-full justify-start gap-3 px-3 text-base"
                       >
-                        <Link href={href}>
+                        <PublicLink href={href}>
                           <Icon aria-hidden className="size-5 text-primary" />
                           {label}
-                        </Link>
+                        </PublicLink>
                       </Button>
                     </PopoverClose>
                   ))}
@@ -173,7 +175,7 @@ export function SiteFrame({
       <footer className="border-t-2 border-brass bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-8 sm:px-10">
           <div className="flex flex-wrap items-center gap-6">
-            <Link
+            <PublicLink
               href={
                 ar ? "https://svuonline.org/ar" : "https://svuonline.org/en"
               }
@@ -203,7 +205,7 @@ export function SiteFrame({
                 }
                 unoptimized
               />
-            </Link>
+            </PublicLink>
             <div className="max-w-xs text-sm leading-7 text-muted-foreground">
               <div className="font-display font-bold text-primary">
                 SVU ITE Mate
