@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/accordion";
 import { CampusBanner, SiteFrame } from "@/components/site-frame";
 import { AppPreview } from "@/components/preview";
-import { ExamClock } from "@/components/clock";
+import { GradeCalculator } from "@/components/grade-calculator";
 import { language, answers, type Route } from "@/lib/locale";
 
 import type { Metadata } from "next";
@@ -21,8 +21,8 @@ export async function generateMetadata({ params }: Route): Promise<Metadata> {
     ? "رفيق طالب الهندسة المعلوماتية في الجامعة الافتراضية السورية | SVU ITE Mate"
     : "SVU ITE Mate | Syrian Virtual University ITE student companion";
   const description = ar
-    ? "نظّم المقررات والامتحانات والوظائف دون اتصال على Android، وحوّل موعد الامتحان من توقيت سورية إلى توقيتك المحلي. مشروع طلابي مستقل."
-    : "Organize courses, exams and assignments offline on Android. Convert a Syrian exam time to your local time. An independent project for SVU ITE students.";
+    ? "نظّم المقررات والامتحانات والوظائف دون اتصال على Android، واحسب علامة الامتحان المطلوبة للنجاح في مقررات ITE. مشروع طلابي مستقل."
+    : "Organize courses, exams and assignments offline on Android. Estimate the exam mark you need to pass an ITE course. An independent project for SVU ITE students.";
   return pageMetadata(lang, title, description);
 }
 
@@ -74,12 +74,12 @@ export default async function Home({ params }: Route) {
             </Button>
           </div>
         </CampusBanner>
-        <ExamClock ar={ar} />
         <div className="bg-secondary/60">
           <div className="mx-auto max-w-6xl px-6 sm:px-10">
             <AppPreview lang={lang} />
           </div>
         </div>
+        <GradeCalculator ar={ar} />
         <section
           id="questions"
           itemScope

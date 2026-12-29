@@ -5,16 +5,16 @@
 
 Public Arabic and English pages for [SVU ITE Mate](https://github.com/samirajaj/svu-ite-mate), an independent academic companion for Syrian Virtual University ITE students. No university affiliation or endorsement.
 
-![Arabic home page with a local time converter](docs/arabic-home.png)
+![Arabic home page](docs/arabic-home.png)
 
 [English homepage](docs/english-home.png) · [Share images](public/share) · [Brand assets](public/brand)
 
 ## What works
 
 - Pre-rendered Arabic RTL and English LTR pages with [local fonts and university artwork](docs/visual-identity.md), keyboard navigation and a light default theme. Visitors can select dark mode or follow their device.
-- A browser-only converter from confirmed Syrian exam time to the visitor's device zone. The input stays in component memory. No student dashboard, authentication, storage of dates or analytics.
+- A local [exam target calculator](docs/assessment.md) with editable weights, Arabic and Latin digits and separate minimum marks. The website never saves or sends entered marks.
 - A public exam center guide in [Arabic](http://localhost:3000/ar/centers) and [English](http://localhost:3000/en/centers) with three addresses and official links. No student information is required.
-- Five server-rendered answers with structured data, including the official S24 example. The two guides have localized social images and reciprocal language links. Always verify the source zone first. The website cannot confirm an individual appointment.
+- Server-rendered student answers, reciprocal language links and localized social images.
 
 The Android app is under development. The site has no production deployment or verified download. The [schedule](public/screens/schedule-ar.png) and [import](public/screens/import-en.png) screenshots come from a clean [Android 15 emulator run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52469536473) with fictional data. Installation instructions and version links are reserved for a verified release.
 
@@ -38,11 +38,11 @@ SITE_URL=https://preview.example.org npm run build
 npm run test:e2e
 ```
 
-In PowerShell set `$env:SITE_URL = "https://preview.example.org"` before `npm run build`. Set `PLAYWRIGHT_CHROME` to an installed Chrome executable to use it instead of bundled Chromium. Browser tests start a production server on port 3407. They cover both directions, seven viewport widths, keyboard-accessible controls, theme changes, time conversion and automated accessibility checks. Manual screen reader testing remains necessary.
+In PowerShell set `$env:SITE_URL = "https://preview.example.org"` before `npm run build`. Set `PLAYWRIGHT_CHROME` to an installed Chrome executable to use it instead of bundled Chromium. Browser tests start a production server on port 3407. They cover both directions, seven viewport widths, keyboard-accessible controls, theme changes, grade estimates and automated accessibility checks. Manual screen reader testing remains necessary.
 
 ## Architecture
 
-Next.js App Router renders locale pages and metadata at build time. shadcn/ui primitives use Radix and Tailwind utilities with one [global stylesheet](src/app/global.css). The [reference manifest](reference-manifest.json) pins the shared time resolver, fixtures and center snapshot to a reviewed commit in the mobile repository. See [implementation and release notes](docs/engineering.md).
+Next.js App Router renders locale pages and metadata at build time. shadcn/ui primitives use Radix and Tailwind utilities with one [global stylesheet](src/app/global.css). The [reference manifest](reference-manifest.json) pins the center snapshot to a reviewed commit in the mobile repository. See [implementation and release notes](docs/engineering.md).
 
 [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
 

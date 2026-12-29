@@ -8,11 +8,8 @@ import { checkedOn, findCenter } from "../src/shared/centers.ts";
 test("reviewed reference copies match the pinned mobile revision", () => {
   assert.equal(manifest.schema, 1);
   assert.match(manifest.revision, /^[a-f0-9]{40}$/);
-  assert.equal(manifest.timeContract, "1.0.0");
   assert.deepEqual(manifest.files.map((entry) => entry.copy).sort(), [
     "src/shared/centers.ts",
-    "src/shared/time.ts",
-    "tests/time.test.ts",
   ]);
   for (const file of manifest.files) {
     assert.equal(
