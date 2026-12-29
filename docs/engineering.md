@@ -20,9 +20,15 @@ The two center guides use [public SVU listings](https://svuonline.org/en/content
 
 Every FAQ answer is rendered in the initial HTML. [Schema.org FAQPage](https://schema.org/FAQPage) microdata annotates the same visible questions and answers. Browser tests check this with scripts disabled, alongside canonical URLs, language switches and the sitemap. The converter and theme switch are enabled after hydration.
 
+The [MobileApplication](https://schema.org/MobileApplication) and [Place](https://schema.org/Place) attributes describe the visible Android gallery and public address entries. Do not add ratings, availability or download links without evidence. The [sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap) publishes Arabic, English and default language links for every route.
+
+## Social images
+
+After a production build, run `npm run images:share` with Playwright Chromium installed. This uses a local Next.js server on port 3407. The [capture script](../scripts/share-images.ts) waits for local fonts and photographs, removes interactive controls from the capture and exports four 1200 × 630 JPEGs under `public/share/`. Inspect each image after headline, typography or layout changes. Rebuild before deploying. Browser tests check the file dimensions, alternate text and metadata for every route.
+
 ## Android screenshots
 
-[The offline UI run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52343444777) at mobile commit `5028ed7` captured both screens on an Android 15 emulator. The course, date and venue are synthetic. Each locale uses its own originals under `public/screens/`. The screenshots have a separate revision from the clock and center references. Keep the image dimensions, alt text and explanations in sync when refreshing them. Never use a personal device screenshot or a private timetable.
+[The offline UI run](https://github.com/samirajaj/svu-ite-mate/actions/runs/52469536473) at mobile commit `96b0ca5` captured both screens on an Android 15 emulator. The course, date and venue are synthetic. Each locale uses its own originals under `public/screens/`. Static imports give each screenshot a content-specific URL so a new capture cannot reuse an older [optimized image](https://nextjs.org/docs/app/api-reference/components/image#minimumcachettl). The gallery test compares each served source with its checked-in PNG. The screenshots have a separate revision from the clock and center references. Keep the image dimensions, alt text and explanations in sync when refreshing them. Never use a personal device screenshot or a private timetable.
 
 ## Repository and release checks
 
