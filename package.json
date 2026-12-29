@@ -18,7 +18,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/cinzel": "6.0.0",
+    "@fontsource/lora": "6.0.1",
     "@fontsource/noto-naskh-arabic": "6.0.0",
     "@fontsource/noto-sans-arabic": "6.0.0",
     "@fontsource/source-sans-3": "6.0.1",

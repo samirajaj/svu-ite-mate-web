@@ -56,7 +56,7 @@ export function Controls({
           <Button
             asChild
             size="icon"
-            className="size-11 text-primary [&_svg]:size-5"
+            className="size-11 text-primary"
             variant="ghost"
           >
             <Link
@@ -64,7 +64,7 @@ export function Controls({
               aria-label={language}
               lang={ar ? "en" : "ar"}
             >
-              <Languages aria-hidden />
+              <Languages className="size-5" aria-hidden />
             </Link>
           </Button>
         </TooltipTrigger>
@@ -74,13 +74,13 @@ export function Controls({
         <TooltipTrigger asChild>
           <Button
             size="icon"
-            className="size-11 text-primary [&_svg]:size-5"
+            className="size-11 text-primary"
             variant="ghost"
             aria-label={names[next]}
             disabled={!mounted}
             onClick={() => setTheme(next)}
           >
-            <Icon aria-hidden />
+            <Icon className="size-5" aria-hidden />
           </Button>
         </TooltipTrigger>
         <TooltipContent>{names[next]}</TooltipContent>

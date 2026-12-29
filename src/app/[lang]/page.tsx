@@ -58,7 +58,7 @@ export default async function Home({ params }: Route) {
               className="min-h-12 gap-1 px-2 text-sm font-semibold lg:gap-2 lg:px-5 lg:text-base"
             >
               <Link href="#preview">
-                {ar ? "استكشف التطبيق" : "Explore app"}
+                {ar ? "عن التطبيق" : "Explore app"}
                 <ArrowDown data-icon="inline-end" aria-hidden />
               </Link>
             </Button>

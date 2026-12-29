@@ -35,11 +35,11 @@ export function IconLink({
         <Button
           size="icon"
           variant="ghost"
-          className="size-11 shrink-0 text-primary [&_svg]:size-5"
+          className="size-11 shrink-0 text-primary"
           asChild
         >
           <Link href={href} aria-label={label}>
-            <Icon aria-hidden />
+            <Icon className="size-5" aria-hidden />
           </Link>
         </Button>
       </TooltipTrigger>
@@ -63,7 +63,7 @@ export function SiteFrame({
   return (
     <>
       <header id="top" className="border-b-2 border-brass bg-card">
-        <div className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-2 px-4 sm:px-10">
+        <div className="mx-auto flex min-h-16 sm:min-h-[4.5rem] max-w-7xl items-center justify-between gap-2 px-4 sm:px-10">
           <Link
             dir="ltr"
             href={root}
@@ -72,17 +72,17 @@ export function SiteFrame({
           >
             <Image
               src="/brand/signature.png"
-              width={52}
-              height={58}
+              width={266}
+              height={294}
               alt=""
               unoptimized
-              className="h-auto w-11 dark:rounded-sm dark:bg-white dark:p-1 sm:w-12"
+              className="h-auto w-7 dark:rounded-sm dark:bg-white dark:p-0.5 sm:w-8"
             />
             <Separator
               orientation="vertical"
-              className="self-center bg-brass data-vertical:h-8"
+              className="data-vertical:self-center bg-brass data-vertical:h-6"
             />
-            <div className="font-display text-base font-semibold sm:text-xl">
+            <div className="font-display text-base font-bold sm:text-lg">
               ITE Mate
             </div>
           </Link>
@@ -115,7 +115,7 @@ export function SiteFrame({
               />
               <Separator
                 orientation="vertical"
-                className="mx-3 self-center data-vertical:h-6"
+                className="mx-3 data-vertical:self-center data-vertical:h-6"
               />
             </nav>
             <Controls ar={ar} path={centers ? "/centers" : ""} />
@@ -158,7 +158,7 @@ export function SiteFrame({
               />
             </Link>
             <div className="max-w-xs text-sm leading-7 text-muted-foreground">
-              <div className="font-display font-semibold text-primary">
+              <div className="font-display font-bold text-primary">
                 SVU ITE Mate
               </div>
               {ar

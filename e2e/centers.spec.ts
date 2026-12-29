@@ -8,6 +8,7 @@ for (const lang of ["en", "ar"]) {
     async ({ page, request }) => {
       const other = lang === "ar" ? "en" : "ar";
       await page.goto("/" + lang);
+      await page.evaluate(() => document.fonts.ready.then(() => true));
       await page.locator('a[href="/' + lang + '/centers"]').click();
       await expect(page).toHaveURL(new RegExp("/" + lang + "/centers$"));
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);

@@ -26,6 +26,15 @@ for (const lang of ["ar", "en"]) {
     await expect(page.locator("main")).not.toContainText(
       /بيانات تجريبية|وهمية|محاكي|قيد التطوير|fictional|emulator|in development|sample course/i,
     );
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await expect(page.locator("h1")).toHaveCSS(
+      "font-family",
+      lang === "ar" ? /^"Noto Naskh Arabic"/ : /^Lora/,
+    );
+    await expect(page.locator("body")).toHaveCSS(
+      "font-family",
+      /Source Sans 3.*Noto Sans Arabic/,
+    );
     const hero = page.locator("main > section").first();
     await expect(hero.locator("img")).toHaveAttribute(
       "src",
@@ -33,6 +42,28 @@ for (const lang of ["ar", "en"]) {
     );
     for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
+      const signature = page.locator("header img");
+      const logo = await signature.boundingBox();
+      expect(logo?.width).toBeLessThanOrEqual(32);
+      const targets = page.locator("header :is(a,button):visible");
+      expect(
+        await targets.evaluateAll((items) =>
+          items.every((el) => {
+            const { width, height } = el.getBoundingClientRect();
+            return width >= 44 && height >= 44;
+          }),
+        ),
+      ).toBe(true);
+      const header = page.locator("header");
+      const center = await header.evaluate(
+        (el) => el.getBoundingClientRect().height / 2 - 1,
+      );
+      for (const el of await header
+        .locator('img, svg:visible, [data-slot="separator"]:visible')
+        .all()) {
+        const rect = await el.boundingBox();
+        expect(Math.abs(rect!.y + rect!.height / 2 - center)).toBeLessThan(2);
+      }
       const links = hero.getByRole("link");
       const [a, b] = await Promise.all([
         links.first().boundingBox(),
