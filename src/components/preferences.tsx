@@ -22,7 +22,7 @@ export function Providers({
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="system"
+      defaultTheme="light"
       enableSystem
       disableTransitionOnChange
     >
@@ -41,9 +41,9 @@ export function Controls({
 }) {
   const { theme, setTheme } = useTheme();
   const mounted = useHydrated();
-  const current = mounted ? theme : "system";
+  const current = mounted ? theme : "light";
   const next =
-    current === "dark" ? "light" : current === "light" ? "system" : "dark";
+    current === "dark" ? "system" : current === "system" ? "light" : "dark";
   const names = ar
     ? { dark: "المظهر الداكن", light: "المظهر الفاتح", system: "مظهر النظام" }
     : { dark: "Dark mode", light: "Light mode", system: "System appearance" };
@@ -53,7 +53,12 @@ export function Controls({
     <div className="flex items-center gap-1">
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button asChild size="icon" className="size-12" variant="ghost">
+          <Button
+            asChild
+            size="icon"
+            className="size-11 text-primary [&_svg]:size-5"
+            variant="ghost"
+          >
             <Link
               href={(ar ? "/en" : "/ar") + path}
               aria-label={language}
@@ -69,7 +74,7 @@ export function Controls({
         <TooltipTrigger asChild>
           <Button
             size="icon"
-            className="size-12"
+            className="size-11 text-primary [&_svg]:size-5"
             variant="ghost"
             aria-label={names[next]}
             disabled={!mounted}
