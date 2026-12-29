@@ -1,9 +1,10 @@
+import { readFile } from "node:fs/promises";
 import { test, expect } from "@playwright/test";
 
 for (const lang of ["ar", "en"]) {
   test(
     lang + " screenshot tabs support keyboard navigation and localized images",
-    async ({ page }) => {
+    async ({ page, request }) => {
       const ar = lang === "ar";
       await page.setViewportSize({ width: 320, height: 820 });
       await page.goto("/" + lang);
@@ -23,10 +24,19 @@ for (const lang of ["ar", "en"]) {
           "alt",
           ar ? /[\u0600-\u06FF]/ : /[a-z]/,
         );
-        await expect(image).toHaveAttribute(
-          "src",
-          new RegExp(key + "-" + lang + "\\.png"),
+        const optimized = await image.evaluate(
+          (node: HTMLImageElement) => node.src,
         );
+        const source = new URL(optimized).searchParams.get("url");
+        if (!source?.startsWith("/_next/static/media/"))
+          throw Error("Expected a versioned local image");
+        expect(source).toContain(key + "-" + lang + ".");
+        const original = await request.get(source);
+        expect(original.ok()).toBe(true);
+        const expected = await readFile(
+          "public/screens/" + key + "-" + lang + ".png",
+        );
+        expect((await original.body()).equals(expected)).toBe(true);
         await expect
           .poll(() =>
             image.evaluate((node: HTMLImageElement) => node.naturalWidth),

@@ -1,4 +1,8 @@
 import Image from "next/image";
+import scheduleAr from "../../public/screens/schedule-ar.png";
+import scheduleEn from "../../public/screens/schedule-en.png";
+import importAr from "../../public/screens/import-ar.png";
+import importEn from "../../public/screens/import-en.png";
 import {
   CalendarDays,
   ListChecks,
@@ -14,6 +18,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
   const screens = [
     {
       key: "schedule",
+      image: ar ? scheduleAr : scheduleEn,
       Icon: CalendarDays,
       title: ar ? "جدولي" : "Schedule",
       alt: ar
@@ -22,6 +27,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
     },
     {
       key: "import",
+      image: ar ? importAr : importEn,
       Icon: ListChecks,
       title: ar ? "الاستيراد" : "Import",
       alt: ar
@@ -108,7 +114,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
             ))}
           </TabsList>
         </div>
-        {screens.map(({ key, alt }) => (
+        {screens.map(({ key, alt, image }) => (
           <TabsContent
             value={key}
             key={key}
@@ -116,9 +122,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
           >
             <Image
               itemProp="screenshot"
-              src={"/screens/" + key + "-" + lang + ".png"}
-              width={1080}
-              height={2400}
+              src={image}
               sizes="(max-width: 300px) 85vw, 256px"
               alt={alt}
               className="h-auto w-full rounded-[2rem] border-[5px] border-ink shadow-xl"
