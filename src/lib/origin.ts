@@ -1,4 +1,4 @@
-const productionOrigin = "https://svu-ite-mate.vercel.app";
+export const productionOrigin = "https://svu-ite-mate.vercel.app";
 
 export function publicOrigin(input: string | undefined, vercelEnv?: string) {
   // Inherit no public URL on preview builds, even if SITE_URL is shared.

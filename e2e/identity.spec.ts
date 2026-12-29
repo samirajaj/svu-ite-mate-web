@@ -100,7 +100,9 @@ test("students can skip navigation, reach the calculator and expand answers on a
     await expect(page.locator("#split")).toBeInViewport({ ratio: 1 });
     const questions = page.locator("#questions");
     await expect(questions.getByRole("region")).toHaveCount(1);
-    const grades = questions.getByRole("button").nth(2);
+    const grades = questions.getByRole("button", {
+      name: lang === "ar" ? /كيف أحسب/ : /How do I calculate/,
+    });
     await grades.focus();
     await page.keyboard.press("Enter");
     await expect(questions.getByText(/51\.43/)).toBeVisible();

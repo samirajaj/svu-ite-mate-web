@@ -2,6 +2,7 @@ import Image from "next/image";
 import { PublicLink } from "@/components/public-link";
 import {
   Calculator,
+  Download,
   CalendarDays,
   CalendarPlus,
   Import,
@@ -10,7 +11,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { Locale } from "@/lib/locale";
+import { IconLink } from "@/components/site-frame";
+import { androidDownload, type Locale } from "@/lib/locale";
 import scheduleAr from "../../public/screens/schedule-ar.png";
 import scheduleEn from "../../public/screens/schedule-en.png";
 import importAr from "../../public/screens/import-ar.png";
@@ -111,27 +113,36 @@ export function AppPreview({ lang }: { lang: Locale }) {
           </div>
           <div
             data-share-exclude
-            className="mt-4 grid grid-cols-2 gap-2 min-[430px]:flex lg:mt-7 lg:gap-3"
+            className="mt-4 flex max-w-sm items-center gap-2 lg:mt-7"
           >
             <Button
               asChild
-              className="min-h-12 gap-1 px-2 text-sm font-semibold sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
+              className="min-h-12 flex-1 gap-2 px-3 text-base font-semibold"
             >
-              <PublicLink href="#calculator">
-                <Calculator aria-hidden data-icon="inline-start" />
-                {ar ? "حاسبة النجاح" : "Grade calculator"}
+              <PublicLink itemProp="downloadUrl" href={androidDownload}>
+                <Download
+                  data-icon="inline-start"
+                  aria-hidden
+                  className="size-5"
+                />
+                {ar ? "تنزيل التطبيق" : "Download app"}
+                <div className="border-s border-current/40 ps-2 text-xs">
+                  APK
+                </div>
               </PublicLink>
             </Button>
-            <Button
-              asChild
+            <IconLink
+              href="#calculator"
+              label={ar ? "حاسبة النجاح" : "Grade calculator"}
+              icon={Calculator}
               variant="outline"
-              className="min-h-12 gap-1 border-brass bg-background px-2 text-sm text-primary sm:gap-2 sm:px-4 lg:px-5 lg:text-base"
-            >
-              <PublicLink href={"/" + lang + "/centers"}>
-                <MapPin data-icon="inline-start" aria-hidden />
-                {ar ? "مراكز الامتحان" : "Exam centers"}
-              </PublicLink>
-            </Button>
+            />
+            <IconLink
+              href={"/" + lang + "/centers"}
+              label={ar ? "مراكز الامتحان" : "Exam centers"}
+              icon={MapPin}
+              variant="outline"
+            />
           </div>
           <TabsList
             variant="line"

@@ -9,9 +9,20 @@ export async function language(params: Route["params"]): Promise<Locale> {
   return lang;
 }
 export const site = publicOrigin(process.env.SITE_URL, process.env.VERCEL_ENV);
-export const repo = "https://github.com/samirajaj/svu-ite-mate";
+export const maintainer = "https://github.com/samirajaj";
+export const repo = maintainer + "/svu-ite-mate";
+export const latestRelease = repo + "/releases/latest";
+export const androidDownload = latestRelease + "/download/SVU-ITE-Mate.apk";
 export const answers = {
   ar: [
+    {
+      id: "install",
+      question: "كيف أنزّل التطبيق وأحدّثه على Android؟",
+      answer:
+        "اختر «تنزيل التطبيق» لتحميل ملف SVU-ITE-Mate.apk من GitHub، ثم افتحه على هاتفك. للتحديث، ثبّت الإصدار الأحدث فوق النسخة الحالية. حذف التطبيق يزيل السجلات المحفوظة على الجهاز.",
+      source: latestRelease,
+      label: "تفاصيل الإصدار وبصمة الملف",
+    },
     {
       id: "account",
       question: "هل أحتاج إلى حساب جامعي لاستخدام التطبيق؟",
@@ -46,6 +57,14 @@ export const answers = {
     },
   ],
   en: [
+    {
+      id: "install",
+      question: "How do I install and update the Android app?",
+      answer:
+        "Choose Download app to get SVU-ITE-Mate.apk from GitHub. Open the file on your phone. To update, install the latest version over the existing app. Uninstalling removes locally saved records.",
+      source: latestRelease,
+      label: "Release notes and checksum",
+    },
     {
       id: "account",
       question: "Do I need a university account to use the app?",
