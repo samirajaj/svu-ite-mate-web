@@ -19,3 +19,17 @@ test("use one HTTPS origin for every localized page", () => {
   ])
     assert.throws(() => publicOrigin(input));
 });
+
+test("use the public Vercel domain in production and keep preview URLs private", () => {
+  const origin = "https://svu-ite-mate.vercel.app";
+  assert.equal(publicOrigin(undefined, "production"), origin);
+  assert.equal(publicOrigin("  ", "production"), origin);
+  assert.equal(
+    publicOrigin("https://example.org/", "production"),
+    "https://example.org",
+  );
+  for (const env of ["preview", "development", "staging"]) {
+    assert.equal(publicOrigin(undefined, env), undefined);
+    assert.equal(publicOrigin(origin, env), undefined);
+  }
+});

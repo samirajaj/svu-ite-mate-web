@@ -29,7 +29,7 @@ npm ci
 npm run dev
 ```
 
-Open [Arabic](https://svu-ite-mate.vercel.app/ar) or [English](https://svu-ite-mate.vercel.app/en). The root redirects to Arabic. Set `SITE_URL` to the approved HTTPS origin **before** building a public deployment. Without it the site requests no indexing and omits public canonical URLs. Do not use the CI example origin in production.
+Open [Arabic](http://localhost:3000/ar) or [English](http://localhost:3000/en). The root redirects to Arabic. Local builds omit public URLs and request no indexing unless you set `SITE_URL`. Use the example origin below only for verification.
 
 ## Verification
 
@@ -41,6 +41,10 @@ npm run test:e2e
 ```
 
 In PowerShell set `$env:SITE_URL = "https://preview.example.org"` before `npm run build`. Set `PLAYWRIGHT_CHROME` to an installed Chrome executable to use it instead of bundled Chromium. Browser tests start a production server on port 3407. They cover both directions, seven viewport widths, keyboard-accessible controls, theme changes, grade estimates and automated accessibility checks. Manual screen reader testing remains necessary.
+
+## Deployment
+
+The public site uses [Vercel](https://svu-ite-mate.vercel.app/ar). Production builds emit canonical URLs and a four-page sitemap. Vercel previews stay out of the sitemap and carry `noindex`. For another domain, configure `SITE_URL` with its public HTTPS origin and rebuild.
 
 ## Architecture
 
