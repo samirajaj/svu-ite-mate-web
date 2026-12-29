@@ -7,9 +7,16 @@ import {
   History,
   Home,
   MessageCircle,
+  Menu,
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  PopoverClose,
+} from "@/components/ui/popover";
 import { Controls } from "@/components/preferences";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -60,6 +67,27 @@ export function SiteFrame({
   const ar = lang === "ar";
   const root = "/" + lang;
   const base = centers ? root : "";
+  const navLabel = ar ? "روابط سريعة" : "Quick links";
+  const links = [
+    ...(centers
+      ? [{ href: root, icon: Home, label: ar ? "الرئيسية" : "Home" }]
+      : []),
+    {
+      href: base + "#preview",
+      icon: Smartphone,
+      label: ar ? "التطبيق" : "App",
+    },
+    {
+      href: base + "#time",
+      icon: CalendarClock,
+      label: ar ? "توقيت الامتحان" : "Exam time",
+    },
+    {
+      href: base + "#questions",
+      icon: CircleHelp,
+      label: ar ? "أسئلة شائعة" : "Common questions",
+    },
+  ];
   return (
     <>
       <header id="top" className="border-b-2 border-brass bg-card">
@@ -89,35 +117,56 @@ export function SiteFrame({
           <div data-share-exclude className="flex items-center gap-1">
             <nav
               className="hidden items-center gap-1 sm:flex"
-              aria-label={ar ? "روابط سريعة" : "Quick links"}
+              aria-label={navLabel}
             >
-              {centers && (
-                <IconLink
-                  href={root}
-                  icon={Home}
-                  label={ar ? "الرئيسية" : "Home"}
-                />
-              )}
-              <IconLink
-                href={base + "#preview"}
-                icon={Smartphone}
-                label={ar ? "التطبيق" : "App"}
-              />
-              <IconLink
-                href={base + "#time"}
-                icon={CalendarClock}
-                label={ar ? "توقيت الامتحان" : "Exam time"}
-              />
-              <IconLink
-                href={base + "#questions"}
-                icon={CircleHelp}
-                label={ar ? "أسئلة شائعة" : "Common questions"}
-              />
+              {links.map((link) => (
+                <IconLink key={link.href} {...link} />
+              ))}
               <Separator
                 orientation="vertical"
                 className="mx-3 data-vertical:self-center data-vertical:h-6"
               />
             </nav>
+            <Popover>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <PopoverTrigger asChild>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="size-11 text-primary sm:hidden"
+                      aria-label={navLabel}
+                    >
+                      <Menu className="size-5" aria-hidden />
+                    </Button>
+                  </PopoverTrigger>
+                </TooltipTrigger>
+                <TooltipContent>{navLabel}</TooltipContent>
+              </Tooltip>
+              <PopoverContent
+                aria-label={navLabel}
+                collisionPadding={16}
+                sideOffset={8}
+                className="w-56 p-1.5 sm:hidden"
+              >
+                <nav aria-label={navLabel}>
+                  {links.map(({ href, label, icon: Icon }) => (
+                    <PopoverClose key={href} asChild>
+                      <Button
+                        asChild
+                        variant="ghost"
+                        className="min-h-12 w-full justify-start gap-3 px-3 text-base"
+                      >
+                        <Link href={href}>
+                          <Icon aria-hidden className="size-5 text-primary" />
+                          {label}
+                        </Link>
+                      </Button>
+                    </PopoverClose>
+                  ))}
+                </nav>
+              </PopoverContent>
+            </Popover>
             <Controls ar={ar} path={centers ? "/centers" : ""} />
           </div>
         </div>
