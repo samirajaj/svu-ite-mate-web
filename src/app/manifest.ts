@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: appName,
     short_name: appName,
     description:
-      "دليل طالب الهندسة المعلوماتية في الجامعة الافتراضية السورية لمواعيد الامتحانات ومراكز النفاذ.",
+      "جدول الطالب على Android وحاسبة علامة النجاح ودليل مراكز امتحانات الجامعة الافتراضية السورية.",
     lang: "ar",
     dir: "rtl",
     start_url: "/ar",

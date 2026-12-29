@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { PublicLink } from "@/components/public-link";
 import {
   ArrowUp,
   Calculator,
@@ -41,9 +41,9 @@ export function IconLink({
           className="size-11 shrink-0 text-primary"
           asChild
         >
-          <Link href={href} aria-label={label}>
+          <PublicLink href={href} aria-label={label}>
             <Icon className="size-5" aria-hidden />
-          </Link>
+          </PublicLink>
         </Button>
       </TooltipTrigger>
       <TooltipContent>{label}</TooltipContent>
@@ -86,9 +86,18 @@ export function SiteFrame({
   ];
   return (
     <>
-      <header id="top" className="border-b-2 border-brass bg-card">
+      <div id="top" />
+      <Button
+        asChild
+        className="absolute start-4 top-2 z-50 -translate-y-20 focus-visible:translate-y-0"
+      >
+        <PublicLink href="#main">
+          {ar ? "تخطَّ إلى المحتوى" : "Skip to content"}
+        </PublicLink>
+      </Button>
+      <header className="sticky top-0 z-40 border-b-2 border-brass bg-card">
         <div className="mx-auto flex min-h-16 sm:min-h-[4.5rem] max-w-7xl items-center justify-between gap-2 px-4 sm:px-10">
-          <Link
+          <PublicLink
             dir="ltr"
             href={root}
             className="flex min-h-12 items-center gap-2.5 rounded-sm text-primary outline-offset-4"
@@ -109,7 +118,7 @@ export function SiteFrame({
             <div className="font-display text-base font-bold sm:text-lg">
               ITE Mate
             </div>
-          </Link>
+          </PublicLink>
           <div data-share-exclude className="flex items-center gap-1">
             <nav
               className="hidden items-center gap-1 sm:flex"
@@ -148,10 +157,10 @@ export function SiteFrame({
                         variant="ghost"
                         className="min-h-12 w-full justify-start gap-3 px-3 text-base"
                       >
-                        <Link href={href}>
+                        <PublicLink href={href}>
                           <Icon aria-hidden className="size-5 text-primary" />
                           {label}
-                        </Link>
+                        </PublicLink>
                       </Button>
                     </PopoverClose>
                   ))}
@@ -166,7 +175,7 @@ export function SiteFrame({
       <footer className="border-t-2 border-brass bg-card">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-6 px-6 py-8 sm:px-10">
           <div className="flex flex-wrap items-center gap-6">
-            <Link
+            <PublicLink
               href={
                 ar ? "https://svuonline.org/ar" : "https://svuonline.org/en"
               }
@@ -196,7 +205,7 @@ export function SiteFrame({
                 }
                 unoptimized
               />
-            </Link>
+            </PublicLink>
             <div className="max-w-xs text-sm leading-7 text-muted-foreground">
               <div className="font-display font-bold text-primary">
                 SVU ITE Mate
@@ -232,27 +241,17 @@ export function SiteFrame({
   );
 }
 
-export function CampusBanner({
-  children,
-  centers = false,
-}: {
-  children: React.ReactNode;
-  centers?: boolean;
-}) {
+export function CentersBanner({ children }: { children: React.ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden bg-background text-foreground border-b">
       <div className="absolute inset-x-0 top-0 -z-10 h-72 sm:h-80 md:inset-auto md:inset-y-0 md:left-0 md:h-full md:w-[65%]">
         <Image
-          src={centers ? "/images/ministry.webp" : "/images/campus.webp"}
+          src="/images/ministry.webp"
           alt=""
           fill
           preload
           unoptimized
-          className={
-            centers
-              ? "object-cover object-[30%_center]"
-              : "object-cover object-[15%_65%]"
-          }
+          className="object-cover object-[30%_center]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-background from-10% via-background/10 via-44% to-transparent md:bg-linear-to-l md:from-19% md:via-background/75 md:via-29% md:to-56%" />
       </div>

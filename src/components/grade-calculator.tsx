@@ -58,9 +58,9 @@ export function GradeCalculator({ ar }: { ar: boolean }) {
     <section
       id="calculator"
       aria-labelledby="calculator-heading"
-      className="scroll-mt-20 border-y bg-secondary/60"
+      className="scroll-mt-[4.125rem] border-y sm:scroll-mt-[4.625rem] bg-secondary/60"
     >
-      <div className="mx-auto grid max-w-6xl items-start gap-7 px-6 py-12 sm:px-10 sm:py-16 md:grid-cols-[1fr_1.1fr] md:gap-14">
+      <div className="mx-auto grid max-w-6xl items-start gap-6 px-5 py-8 sm:px-10 sm:py-16 md:grid-cols-[1fr_1.1fr] md:gap-x-14 md:gap-y-3">
         <div>
           <div className="flex items-center gap-3 text-sm font-semibold text-gold">
             <Calculator aria-hidden className="size-5" />
@@ -68,44 +68,19 @@ export function GradeCalculator({ ar }: { ar: boolean }) {
           </div>
           <h2
             id="calculator-heading"
-            className="mt-3 text-balance text-3xl leading-relaxed text-primary sm:text-4xl sm:leading-snug"
+            className="mt-2 text-balance text-3xl leading-snug text-primary sm:text-4xl sm:leading-snug"
           >
             {ar
               ? "كم أحتاج في الامتحان لأنجح؟"
               : "What exam mark do I need to pass?"}
           </h2>
-          <div className="mt-4 max-w-md leading-8">
+          <div className="mt-3 max-w-md leading-7">
             {ar
               ? "أدخل علامة الوظيفة من 100، أو محصّلة الأعمال إذا كان لديك أكثر من وظيفة. اختر التوزيع المعتمد لمقررك."
-              : "Enter your assignment mark out of 100. For multiple assignments, use your combined coursework mark. Check the weights in your course syllabus."}
-          </div>
-          <div className="mt-3 max-w-md text-sm leading-7 text-muted-foreground">
-            {ar
-              ? "لمقررات الهندسة المعلوماتية العادية التي تتطلب 60 من 100، و40% على الأقل في كل من الأعمال والامتحان. لا يشمل التقدير المشاريع أو جبر الكسور أو علامات المساعدة."
-              : "For ordinary ITE courses requiring 60 overall and at least 40% in each component. Estimates exclude projects, course rounding and assistance marks."}
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5">
-            <Button variant="link" asChild className="min-h-11 px-0">
-              <Link
-                href={
-                  ar
-                    ? "https://svuonline.org/ar/program/ite"
-                    : "https://svuonline.org/en/program/ite"
-                }
-              >
-                {ar ? "نظام البرنامج" : "ITE grading rules"}
-                <ArrowUpRight data-icon="inline-end" aria-hidden />
-              </Link>
-            </Button>
-            <Button variant="link" asChild className="min-h-11 px-0">
-              <Link href={regulations}>
-                {ar ? "المادة 32 من اللائحة" : "Article 32 (Arabic)"}
-                <ArrowUpRight data-icon="inline-end" aria-hidden />
-              </Link>
-            </Button>
+              : "Enter your assignment or combined coursework mark out of 100. Choose the weights in your course syllabus."}
           </div>
         </div>
-        <FieldGroup className="min-w-0 gap-5">
+        <FieldGroup className="min-w-0 gap-5 md:col-start-2 md:row-span-2 md:row-start-1">
           <Field data-invalid={markError}>
             <FieldLabel htmlFor="coursework" className="text-base">
               {ar
@@ -275,6 +250,34 @@ export function GradeCalculator({ ar }: { ar: boolean }) {
               : "Your mark stays on this device and is never saved."}
           </div>
         </FieldGroup>
+        <div className="md:col-start-1">
+          {" "}
+          <div className="max-w-md text-sm leading-7 text-muted-foreground">
+            {ar
+              ? "لمقررات الهندسة المعلوماتية العادية التي تتطلب 60 من 100، و40% على الأقل في كل من الأعمال والامتحان. لا يشمل التقدير المشاريع أو جبر الكسور أو علامات المساعدة."
+              : "For ordinary ITE courses requiring 60 overall and at least 40% in each component. Estimates exclude projects, course rounding and assistance marks."}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5">
+            <Button variant="link" asChild className="min-h-11 px-0">
+              <Link
+                href={
+                  ar
+                    ? "https://svuonline.org/ar/program/ite"
+                    : "https://svuonline.org/en/program/ite"
+                }
+              >
+                {ar ? "نظام البرنامج" : "ITE grading rules"}
+                <ArrowUpRight data-icon="inline-end" aria-hidden />
+              </Link>
+            </Button>
+            <Button variant="link" asChild className="min-h-11 px-0">
+              <Link href={regulations}>
+                {ar ? "المادة 32 من اللائحة" : "Article 32 (Arabic)"}
+                <ArrowUpRight data-icon="inline-end" aria-hidden />
+              </Link>
+            </Button>
+          </div>
+        </div>
       </div>
     </section>
   );

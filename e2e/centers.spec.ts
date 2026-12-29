@@ -56,6 +56,20 @@ for (const lang of ["en", "ar"]) {
         .getByRole("link", { name: lang === "ar" ? "English" : "العربية" })
         .click();
       await expect(page).toHaveURL(new RegExp("/" + other + "/centers$"));
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp("/" + other + "/centers$"),
+      );
+      await page
+        .locator("header")
+        .getByRole("link", { name: /ITE Mate/ })
+        .click();
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        new RegExp("/" + other + "$"),
+      );
       const sitemap = await (await request.get("/sitemap.xml")).text();
       expect(sitemap).toContain("/" + lang + "/centers</loc>");
     },

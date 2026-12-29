@@ -8,7 +8,7 @@ export async function language(params: Route["params"]): Promise<Locale> {
   if (lang !== "ar" && lang !== "en") notFound();
   return lang;
 }
-export const site = publicOrigin(process.env.SITE_URL);
+export const site = publicOrigin(process.env.SITE_URL, process.env.VERCEL_ENV);
 export const repo = "https://github.com/samirajaj/svu-ite-mate";
 export const answers = {
   ar: [
