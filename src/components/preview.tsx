@@ -31,6 +31,8 @@ export function AppPreview({ lang }: { lang: Locale }) {
   ];
   return (
     <section
+      itemScope
+      itemType="https://schema.org/MobileApplication"
       aria-labelledby="preview-heading"
       id="preview"
       className="py-14 sm:py-20"
@@ -41,7 +43,14 @@ export function AppPreview({ lang }: { lang: Locale }) {
         className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-12"
       >
         <div>
-          <div className="h-1 w-12 bg-brass" aria-hidden />
+          <div
+            dir="ltr"
+            className="flex w-fit items-center gap-3 text-sm font-semibold text-gold"
+          >
+            <div itemProp="name">SVU ITE Mate</div>
+            <div className="h-px w-8 bg-brass" aria-hidden />
+            <div itemProp="operatingSystem">Android</div>
+          </div>
           <h2
             id="preview-heading"
             className="mt-5 max-w-lg text-balance text-3xl leading-snug text-primary sm:text-4xl sm:leading-snug"
@@ -50,7 +59,10 @@ export function AppPreview({ lang }: { lang: Locale }) {
               ? "من جدول الجامعة إلى هاتفك"
               : "From the university portal to your phone"}
           </h2>
-          <div className="mt-6 grid max-w-lg gap-5 text-base leading-8">
+          <div
+            itemProp="description"
+            className="mt-6 grid max-w-lg gap-5 text-base leading-8"
+          >
             {[
               {
                 Icon: BookOpen,
@@ -103,6 +115,7 @@ export function AppPreview({ lang }: { lang: Locale }) {
             className="mx-auto w-full max-w-64 rounded-[2rem] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
           >
             <Image
+              itemProp="screenshot"
               src={"/screens/" + key + "-" + lang + ".png"}
               width={1080}
               height={2400}

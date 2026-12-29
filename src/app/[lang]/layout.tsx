@@ -1,9 +1,11 @@
+import type { Viewport } from "next";
 import "../global.css";
 
 import { language, locales, type Route } from "@/lib/locale";
 
 import { Providers } from "@/components/preferences";
 
+export const viewport: Viewport = { themeColor: "white" };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));

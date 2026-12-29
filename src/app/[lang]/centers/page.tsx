@@ -95,12 +95,17 @@ export default async function CenterGuide({ params }: Route) {
             const venue = findCenter(key);
             if (!venue) throw Error("Unknown center reference");
             return (
-              <div key={venue.code}>
+              <div
+                key={venue.code}
+                itemScope
+                itemType="https://schema.org/Place"
+              >
                 <Separator />
                 <div className="grid items-start gap-3 py-6 sm:grid-cols-[13rem_1fr] sm:gap-7">
                   <div className="flex items-center gap-3">
                     <MapPin className="size-5 shrink-0 text-gold" aria-hidden />
                     <Badge
+                      itemProp="name"
                       variant="secondary"
                       dir="ltr"
                       className="min-h-8 px-3 text-base"
@@ -109,9 +114,11 @@ export default async function CenterGuide({ params }: Route) {
                     </Badge>
                   </div>
                   <div>
-                    <div className="text-lg leading-8">{venue[lang]}</div>
+                    <div itemProp="address" className="text-lg leading-8">
+                      {venue[lang]}
+                    </div>
                     <Button asChild variant="link" className="min-h-11 px-0">
-                      <Link href={venue.source}>
+                      <Link itemProp="url" href={venue.source}>
                         {ar ? "صفحة المركز" : "SVU listing"} · {venue.code}
                         <ArrowUpRight data-icon="inline-end" aria-hidden />
                       </Link>
